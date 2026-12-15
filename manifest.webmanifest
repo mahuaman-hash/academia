@@ -1,0 +1,17 @@
+{
+  "name": "Academia Santander – Portal de Capacitación",
+  "short_name": "Academia",
+  "description": "Portal de Capacitación – Academia Santander",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EC0000",
+  "theme_color": "#EC0000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

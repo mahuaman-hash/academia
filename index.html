@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Academia Santander</title>
+<meta name="description" content="Portal de Capacitación – Academia Santander">
+<meta name="theme-color" content="#EC0000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Academia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{--rojo:#EC0000;--rojo2:#B30000}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#F3F2F5;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  #portal{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#F3F2F5;padding-top:env(safe-area-inset-top)}
+  #portada{position:fixed;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:18px;background:linear-gradient(145deg,#F51D1D,#B80000);color:#fff;text-align:center;transition:opacity .4s}
+  #portada.fuera{opacity:0;pointer-events:none}
+  #portada img{width:112px;height:112px;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  #portada b{font-size:22px}
+  #portada span{font-size:14px;opacity:.85}
+  .spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite;margin:6px auto 0}
+  @keyframes g{to{transform:rotate(360deg)}}
+  #instalar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
+  #instalar img{width:42px;height:42px;border-radius:10px;flex:none}
+  #instalar div{flex:1;min-width:0;font-size:13px;color:#444;line-height:1.35}
+  #instalar div b{display:block;font-size:15px;color:#222}
+  #instalar button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+  #btnInstalar{background:var(--rojo);color:#fff}
+  #btnCerrar{background:#F1EFF3;color:#555}
+</style>
+</head>
+<body>
+<div id="portada"><img src="icon-192.png" alt=""><b>Academia Santander</b><span>Portal de Capacitación</span><div class="spin"></div></div>
+<iframe id="portal" title="Portal de Capacitación" allow="autoplay; fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<div id="instalar">
+  <img src="icon-192.png" alt="">
+  <div id="instalarTxt"><b>Instala la app</b>Accede al portal con un toque desde tu pantalla de inicio.</div>
+  <button id="btnInstalar">Instalar</button>
+  <button id="btnCerrar" aria-label="Cerrar">✕</button>
+</div>
+
+<script>
+  // Dirección del portal (Google Apps Script). Si algún día cambia, solo hay que tocar esta línea.
+  const PORTAL = 'https://script.google.com/macros/s/AKfycbxoHBLoXwbLDQqqN-xBdn7lzFpBzz40GY3Odal9DGvxohqbvnReza60Sj22A_INQEFboA/exec';
+
+  const marco = document.getElementById('portal');
+  const portada = document.getElementById('portada');
+  function abrir(modo){
+    portada.classList.remove('fuera');
+    marco.src = PORTAL + (modo === 'admin' ? '?modo=admin' : '');
+  }
+  marco.addEventListener('load', () => setTimeout(() => portada.classList.add('fuera'), 300));
+  abrir(new URLSearchParams(location.search).get('modo'));
+
+  // El portal pide cambiar entre Agente y Administrador sin salir de la app
+  window.addEventListener('message', e => {
+    if (!/^https:\/\/([a-z0-9-]+\.)*(google\.com|googleusercontent\.com)$/.test(e.origin)) return;
+    const d = e.data || {};
+    if (d.portal === 'modo') abrir(d.modo);
+  });
+
+  // Instalación (Android/Chrome: botón; iPhone: instrucciones)
+  const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const barra = document.getElementById('instalar');
+  let aviso = null;
+  const descartado = () => { try { return localStorage.getItem('instalar_cerrado') === '1'; } catch (e) { return false; } };
+  document.getElementById('btnCerrar').onclick = () => { barra.style.display = 'none'; try { localStorage.setItem('instalar_cerrado', '1'); } catch (e) {} };
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); aviso = e;
+    if (!enApp && !descartado()) barra.style.display = 'flex';
+  });
+  document.getElementById('btnInstalar').onclick = async () => {
+    if (aviso) { aviso.prompt(); await aviso.userChoice; aviso = null; barra.style.display = 'none'; }
+  };
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (esIOS && !enApp && !descartado()) {
+    document.getElementById('instalarTxt').innerHTML = '<b>Instala la app</b>Toca <b style="display:inline">Compartir ⬆️</b> y luego «Añadir a pantalla de inicio».';
+    document.getElementById('btnInstalar').style.display = 'none';
+    barra.style.display = 'flex';
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
