@@ -1,0 +1,46 @@
+name: App Android
+
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Icono de la app
+        run: |
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android/app/src/main/res/mipmap-$d
+            cp icon-192.png android/app/src/main/res/mipmap-$d/ic_launcher.png
+          done
+      - name: Compilar la app
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+      - name: Preparar el archivo
+        run: cp android/app/build/outputs/apk/release/app-release.apk AcademiaSantander.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AcademiaSantander
+          path: AcademiaSantander.apk
+      - name: Publicar la descarga
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-android
+          name: App Android – Academia Santander
+          body: Descarga AcademiaSantander.apk e instálala en el móvil (Android). Bloquea capturas y grabaciones de pantalla.
+          files: AcademiaSantander.apk
+          make_latest: true
