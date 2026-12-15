@@ -51,19 +51,25 @@
 
   const marco = document.getElementById('portal');
   const portada = document.getElementById('portada');
-  function abrir(modo){
-    portada.classList.remove('fuera');
-    marco.src = PORTAL + (modo === 'admin' ? '?modo=admin' : '');
-  }
-  marco.addEventListener('load', () => setTimeout(() => portada.classList.add('fuera'), 300));
-  abrir(new URLSearchParams(location.search).get('modo'));
+  const txtPortada = portada.querySelector('span');
 
-  // El portal pide cambiar entre Agente y Administrador sin salir de la app
-  window.addEventListener('message', e => {
-    if (!/^https:\/\/([a-z0-9-]+\.)*(google\.com|googleusercontent\.com)$/.test(e.origin)) return;
-    const d = e.data || {};
-    if (d.portal === 'modo') abrir(d.modo);
-  });
+  // La pantalla se pide directamente al portal (sin cookies de Google), así funciona
+  // aunque el móvil tenga varias cuentas de Google abiertas.
+  async function abrir(intento){
+    intento = intento || 1;
+    try {
+      const r = await fetch(PORTAL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:'ui', args:[] }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      const inicio = '<script>window.__API=' + JSON.stringify(PORTAL) + ';window.__QUERY=' + JSON.stringify(location.search) + ';<\/script>';
+      marco.srcdoc = d.r.replace(/<head>/i, '<head>' + inicio);
+    } catch (e) {
+      if (intento < 3) { txtPortada.textContent = 'Conectando…'; return setTimeout(() => abrir(intento + 1), 1500 * intento); }
+      txtPortada.textContent = 'No se pudo conectar. Revisa tu conexión y vuelve a abrir la app.';
+    }
+  }
+  marco.addEventListener('load', () => { if (marco.srcdoc) setTimeout(() => portada.classList.add('fuera'), 250); });
+  abrir();
 
   // Instalación (Android/Chrome: botón; iPhone: instrucciones)
   const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

@@ -1,6 +1,6 @@
 // Service worker mínimo: guarda la "cáscara" de la app (portada e iconos).
 // El contenido del portal NO se guarda: siempre se carga en vivo y protegido desde Google.
-const CACHE = 'academia-v1';
+const CACHE = 'academia-v2';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 
 self.addEventListener('install', e => {
