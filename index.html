@@ -97,19 +97,30 @@
   marco.addEventListener('load', () => { if (marco.srcdoc) setTimeout(() => portada.classList.add('fuera'), 120); });
   abrir();
 
-  // Instalación (Android/Chrome: botón; iPhone: instrucciones)
+  // Instalación con un solo enlace: Android → descarga la app (bloquea capturas); iPhone → pantalla de inicio
+  const APK = 'https://github.com/mahuaman-hash/academia/releases/download/app-android/AcademiaSantander.apk';
+  const esAndroid = /android/i.test(navigator.userAgent);
+  const enApk = /; wv\)/.test(navigator.userAgent);   // ya dentro de la app de Android
   const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const barra = document.getElementById('instalar');
   let aviso = null;
-  const descartado = () => { try { return localStorage.getItem('instalar_cerrado') === '1'; } catch (e) { return false; } };
-  document.getElementById('btnCerrar').onclick = () => { barra.style.display = 'none'; try { localStorage.setItem('instalar_cerrado', '1'); } catch (e) {} };
+  const CLAVE_AVISO = esAndroid ? 'apk_cerrado' : 'instalar_cerrado';
+  const descartado = () => { try { return localStorage.getItem(CLAVE_AVISO) === '1'; } catch (e) { return false; } };
+  document.getElementById('btnCerrar').onclick = () => { barra.style.display = 'none'; try { localStorage.setItem(CLAVE_AVISO, '1'); } catch (e) {} };
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); aviso = e;
+    if (esAndroid) return;   // en Android se ofrece la app descargable
     if (!enApp && !descartado()) barra.style.display = 'flex';
   });
   document.getElementById('btnInstalar').onclick = async () => {
+    if (esAndroid) { location.href = APK; return; }
     if (aviso) { aviso.prompt(); await aviso.userChoice; aviso = null; barra.style.display = 'none'; }
   };
+  if (esAndroid && !enApk && !descartado()) {
+    document.getElementById('instalarTxt').innerHTML = '<b>Descarga la app</b>Más rápida y con el contenido protegido.';
+    document.getElementById('btnInstalar').textContent = 'Descargar';
+    barra.style.display = 'flex';
+  }
   const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (esIOS && !enApp && !descartado()) {
     document.getElementById('instalarTxt').innerHTML = '<b>Instala la app</b>Toca <b style="display:inline">Compartir ⬆️</b> y luego «Añadir a pantalla de inicio».';
