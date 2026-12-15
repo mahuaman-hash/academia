@@ -1,0 +1,28 @@
+name: App iPhone
+
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Icono de la app
+        run: |
+          sips -z 1024 1024 icon-512.png --out /tmp/i.png
+          sips -s format jpeg /tmp/i.png --out /tmp/i.jpg
+          sips -s format png /tmp/i.jpg --out ios/Academia/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+      - name: Generar el proyecto de Xcode
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar (comprobación, sin firmar)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project Academia.xcodeproj -target Academia -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
