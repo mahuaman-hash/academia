@@ -6,6 +6,8 @@
 <title>Academia Santander</title>
 <meta name="description" content="Portal de Capacitación – Academia Santander">
 <meta name="theme-color" content="#EC0000">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -55,20 +57,44 @@
 
   // La pantalla se pide directamente al portal (sin cookies de Google), así funciona
   // aunque el móvil tenga varias cuentas de Google abiertas.
+  // Apertura rápida: se muestra al instante la pantalla guardada de la vez anterior (solo el diseño,
+  // ningún material) y a la vez se pide la versión actual; si cambió, se pone en cuanto no moleste.
+  const CLAVE = 'portal_pantalla_v1';
+  let actual = null;
+  function pintar(html){
+    actual = html;
+    const inicio = '<script>window.__API=' + JSON.stringify(PORTAL) + ';window.__QUERY=' + JSON.stringify(location.search) + ';<\/script>';
+    marco.srcdoc = html.replace(/<head>/i, '<head>' + inicio);
+  }
+  function sePuedeCambiar(){   // solo si el agente no está viendo un material ni escribiendo
+    try {
+      const d = marco.contentDocument, v = d && d.getElementById('vVisor');
+      if (v && !v.classList.contains('oculto')) return false;
+      const a = d && d.activeElement;
+      if (a && a.tagName === 'INPUT' && a.value) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  try { const g = localStorage.getItem(CLAVE); if (g) pintar(g); } catch (e) {}
   async function abrir(intento){
     intento = intento || 1;
     try {
       const r = await fetch(PORTAL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:'ui', args:[] }) });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error);
-      const inicio = '<script>window.__API=' + JSON.stringify(PORTAL) + ';window.__QUERY=' + JSON.stringify(location.search) + ';<\/script>';
-      marco.srcdoc = d.r.replace(/<head>/i, '<head>' + inicio);
+      try { localStorage.setItem(CLAVE, d.r); } catch (e) {}
+      if (!actual) pintar(d.r);
+      else if (d.r !== actual) {
+        const cambiar = () => { if (sePuedeCambiar()) pintar(d.r); else setTimeout(cambiar, 5000); };
+        cambiar();
+      }
     } catch (e) {
+      if (actual) return;   // ya se ve la pantalla guardada
       if (intento < 3) { txtPortada.textContent = 'Conectando…'; return setTimeout(() => abrir(intento + 1), 1500 * intento); }
       txtPortada.textContent = 'No se pudo conectar. Revisa tu conexión y vuelve a abrir la app.';
     }
   }
-  marco.addEventListener('load', () => { if (marco.srcdoc) setTimeout(() => portada.classList.add('fuera'), 250); });
+  marco.addEventListener('load', () => { if (marco.srcdoc) setTimeout(() => portada.classList.add('fuera'), 120); });
   abrir();
 
   // Instalación (Android/Chrome: botón; iPhone: instrucciones)
