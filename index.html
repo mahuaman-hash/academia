@@ -76,6 +76,7 @@
   // Cambio Agente ⇄ Administrador dentro de la app (sin abrir el navegador)
   window.addEventListener('message', async ev => {
     if (ev.source !== marco.contentWindow || !ev.data || ev.data.portal !== 'modo') return;
+    try { ev.source.postMessage({ portal:'recibido' }, '*'); } catch (e) {}   // la pantalla sabe que la app se encarga
     const admin = ev.data.modo === 'admin';
     txtPortada.textContent = admin ? 'Abriendo el panel…' : 'Abriendo el portal…';
     portada.classList.remove('fuera');
