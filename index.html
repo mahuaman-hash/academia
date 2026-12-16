@@ -60,12 +60,37 @@
   // Apertura rápida: se muestra al instante la pantalla guardada de la vez anterior (solo el diseño,
   // ningún material) y a la vez se pide la versión actual; si cambió, se pone en cuanto no moleste.
   const CLAVE = 'portal_pantalla_v1';
-  let actual = null;
-  function pintar(html){
+  let actual = null, modo = 'agente';
+  function pintar(html, query){
     actual = html;
-    const inicio = '<script>window.__API=' + JSON.stringify(PORTAL) + ';window.__QUERY=' + JSON.stringify(location.search) + ';<\/script>';
+    const q = query === undefined ? location.search : query;
+    const inicio = '<script>window.__API=' + JSON.stringify(PORTAL) + ';window.__QUERY=' + JSON.stringify(q) + ';<\/script>';
     marco.srcdoc = html.replace(/<head>/i, '<head>' + inicio);
   }
+  async function pedir(fn){
+    const r = await fetch(PORTAL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args:[] }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    return d.r;
+  }
+  // Cambio Agente ⇄ Administrador dentro de la app (sin abrir el navegador)
+  window.addEventListener('message', async ev => {
+    if (ev.source !== marco.contentWindow || !ev.data || ev.data.portal !== 'modo') return;
+    const admin = ev.data.modo === 'admin';
+    txtPortada.textContent = admin ? 'Abriendo el panel…' : 'Abriendo el portal…';
+    portada.classList.remove('fuera');
+    try {
+      if (admin) { const html = await pedir('uiAdmin'); modo = 'admin'; pintar(html, ''); }
+      else {
+        modo = 'agente';
+        let g = null; try { g = localStorage.getItem(CLAVE); } catch (e) {}
+        pintar(g || await pedir('ui'), ev.data.query || '');
+      }
+    } catch (e) {
+      txtPortada.textContent = 'No se pudo abrir. Inténtalo de nuevo.';
+      setTimeout(() => portada.classList.add('fuera'), 1500);
+    }
+  });
   function sePuedeCambiar(){   // solo si el agente no está viendo un material ni escribiendo
     try {
       const d = marco.contentDocument, v = d && d.getElementById('vVisor');
@@ -79,13 +104,11 @@
   async function abrir(intento){
     intento = intento || 1;
     try {
-      const r = await fetch(PORTAL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:'ui', args:[] }) });
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.error);
-      try { localStorage.setItem(CLAVE, d.r); } catch (e) {}
-      if (!actual) pintar(d.r);
-      else if (d.r !== actual) {
-        const cambiar = () => { if (sePuedeCambiar()) pintar(d.r); else setTimeout(cambiar, 5000); };
+      const html = await pedir('ui');
+      try { localStorage.setItem(CLAVE, html); } catch (e) {}
+      if (!actual) pintar(html);
+      else if (html !== actual) {
+        const cambiar = () => { if (modo !== 'agente') return; if (sePuedeCambiar()) pintar(html); else setTimeout(cambiar, 5000); };
         cambiar();
       }
     } catch (e) {
