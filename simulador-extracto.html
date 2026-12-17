@@ -13,7 +13,7 @@ header{background:linear-gradient(135deg,#EC0000,#B30000);color:#fff;padding:18p
 header .eti{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 header h1{margin:8px 0 4px;font-size:24px;line-height:1.15}
 header p{margin:0;opacity:.9;font-size:14px}
-.envoltura{max-width:1240px;margin:0 auto;padding:14px 12px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
+.envoltura{max-width:1300px;margin:0 auto;padding:14px 12px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:920px){.envoltura{grid-template-columns:minmax(0,1fr)}}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(120,0,0,.06)}
 .card+.card{margin-top:14px}
@@ -80,6 +80,43 @@ tr.sub td{color:var(--suave);font-size:13px}
   .barra button{border:0;border-radius:99px;background:var(--rojo);color:#fff;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
   body{padding-bottom:76px}
 }
+
+.visor{overflow:hidden;margin-bottom:14px}
+.pagina{width:780px;background:#fff;color:#222;margin:0 auto 16px;padding:34px 40px 40px 48px;box-shadow:0 6px 22px rgba(0,0,0,.14);position:relative;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.35;border-radius:2px;overflow:hidden}
+.pagina:after{content:'SIMULACIÓN';position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:96px;font-weight:900;color:rgba(236,0,0,.05);pointer-events:none;letter-spacing:.08em;white-space:nowrap}
+.lateral{position:absolute;left:14px;top:150px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;color:#999;white-space:nowrap}
+.pcab{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.pmarca{color:var(--rojo);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.pmarca small{display:block;font-size:9.5px;color:#888;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.pdoc{text-align:right;font-size:11px;font-weight:700;padding-top:30px}
+.pdoc span{display:block;font-weight:400}
+.ptit{color:var(--rojo);font-weight:700;font-size:13.5px;margin:18px 0 6px}
+.subcab{font-weight:700;border-top:1.5px solid #888;border-bottom:1.5px solid #888;padding:4px 2px;margin:2px 0 4px}
+.pagina table{font-size:11.5px}
+.pagina th{background:#C9C9C9;color:#222;font-size:11px;padding:6px;border-bottom:2px solid #555;vertical-align:bottom;text-align:left}
+.pagina td{padding:6px;border-top:1px solid #D5D5D5;vertical-align:top}
+.pagina th.d,.pagina td.d{text-align:right}
+.p1sup{display:grid;grid-template-columns:350px 1fr;gap:34px;align-items:start}
+.datos{border-collapse:collapse}
+.datos caption{text-align:left;font-weight:800;font-size:13px;padding:0 4px 3px;border-bottom:2px solid #666}
+.pagina .datos td{border-top:0;border-bottom:1.5px solid #666;padding:3px 6px;white-space:nowrap}
+.pagina .datos td.et{color:var(--rojo);font-weight:700;text-align:right}
+.direccion{padding-top:58px;font-size:11px;text-transform:uppercase;line-height:1.35}
+.marco{border:1px solid #E49A9A;padding:14px 18px}
+.pagina .eq{width:auto;margin:0 auto;border-collapse:collapse}
+.pagina .eq th{text-align:center;min-width:100px;font-size:10.5px}
+.pagina .eq td{text-align:center;font-weight:700;border-top:0;border-bottom:1px solid #999;font-size:11px}
+.pagina .eq td.op{border:0;font-size:14px;padding:0 5px;vertical-align:middle}
+.notas{margin:16px 0 0;padding-left:22px;font-size:11px;color:#333}
+.notas li{margin-bottom:7px;padding-left:6px}
+.aplazar{display:grid;grid-template-columns:120px 1fr;gap:18px;margin-top:18px;align-items:center}
+.aplazar .icono{width:72px;height:118px;border:5px solid var(--rojo);border-radius:14px;margin:auto;display:grid;place-items:center;font-size:30px;color:var(--rojo);font-weight:900}
+.aplazar h4{color:var(--rojo);font-size:20px;margin:0 0 8px;font-weight:600}
+.aplazar p{font-size:10.5px;color:#666;margin:0 0 7px}
+.aplazar b{color:var(--rojo)}
+.p4cab{display:flex;justify-content:space-between;font-weight:700;border-top:1.5px solid #888;padding:5px 2px}
+.pagina .p4 td{border-top:1px solid #999}
+.pagina .p4 td.l{font-weight:700}
 </style>
 </head>
 <body>
@@ -114,9 +151,16 @@ tr.sub td{color:var(--suave);font-size:13px}
       </select>
       <div id="bloqueFija"><label>Cuota fija (€) <span class="ayuda">· mínimo 25 €</span></label><input type="number" id="fija" min="25" step="5"></div>
       <div id="bloquePct"><label>Porcentaje (%) <span class="ayuda">· mínimo 3 % (5 % revolving)</span></label><input type="number" id="pct" min="3" max="100" step="1"></div>
-      <div id="bloqueInt" class="dos">
-        <div><label>TIN anual (%)</label><input type="number" id="tin" min="0" step="0.01"></div>
-        <div><label>Intereses del extracto (€) <span class="ayuda">· vacío = cálculo aprox.</span></label><input type="number" id="intereses" min="0" step="0.01" placeholder="auto"></div>
+      <div id="bloqueInt">
+        <div class="dos">
+          <div><label>TIN anual (%)</label><input type="number" id="tin" min="0" step="0.01"></div>
+          <div><label>CER (%)</label><input type="number" id="cer" min="0" step="0.01"></div>
+        </div>
+        <div class="dos">
+          <div><label>Intereses pago aplazado (€)</label><input type="number" id="intereses" min="0" step="0.01" placeholder="auto"></div>
+          <div><label>Intereses efectivo al instante (€)</label><input type="number" id="intEfe" min="0" step="0.01" placeholder="0"></div>
+        </div>
+        <div class="ayuda" style="margin-top:6px">Si dejas los dos importes de intereses vacíos, se calculan de forma aproximada (saldo aplazado × TIN / 12).</div>
       </div>
     </div>
 
@@ -163,6 +207,7 @@ tr.sub td{color:var(--suave);font-size:13px}
         </div>
         <label>Intereses de demora (€)</label><input type="number" id="demora" min="0" step="0.01">
       </div>
+      <label>Tipo de interés de demora (%)</label><input type="number" id="tdem" min="0" step="0.01">
       <label>Otras comisiones y gastos (€)</label><input type="number" id="otrasCom" min="0" step="0.01">
       <div class="nota">El exceso de límite se calcula solo: si al cierre se supera el límite, se cobra una comisión del 4 % del exceso, con un mínimo de 9 €.</div>
     </div>
@@ -179,45 +224,55 @@ tr.sub td{color:var(--suave);font-size:13px}
     </div>
 
     <div id="resultados">
+      <div class="visor" id="visor">
+        <div class="pagina" id="pag1"><div class="lateral">Documento de simulación para formación interna · No es un extracto real · Datos ficticios</div><div class="pcab"><div class="pmarca">Extracto de tarjeta<small>Simulador de formación</small></div><div class="pdoc">CRÉDITO<span>Extracto de movimientos</span></div></div>
+          <div class="p1sup">
+            <table class="datos"><caption>Datos de la tarjeta</caption><tbody id="tDatos"></tbody></table>
+            <div class="direccion">Cliente de ejemplo<br>C/ Ejemplo 1, 1º A<br>00000 Ciudad<br>Provincia</div>
+          </div>
+          <div class="ptit" style="margin-top:26px">Detalle de importe a pagar por este periodo de liquidación</div>
+          <div class="marco">
+            <table class="eq" id="tFormula"></table>
+            <table class="eq" style="margin-top:12px"><thead><tr><th>Forma de pago</th><th>Límite de Crédito Total contrato</th><th>Exceso límite</th><th>Fecha de cargo</th></tr></thead><tbody id="tForma"></tbody></table>
+          </div>
+          <ol class="notas">
+            <li>El importe mensual a pagar puede cambiar si se usan servicios de pago aplazado, si se recibe o se hace un ingreso en la tarjeta (abono, devolución…) o si se cambia la forma de pago entre el fin de liquidación y la fecha de cargo.</li>
+            <li>En cada extracto se fija un importe mínimo para que el cliente devuelva capital y no solo intereses. Este PAGO MÍNIMO es el <span id="pctNota">3 %</span> del saldo de deuda anterior + las operaciones del periodo − el recibo anterior pagado, más los intereses y comisiones. Si la cuota fija elegida es menor, se aplica el pago mínimo. Nunca puede ser inferior a 25 €. Si hay impagos o se ha superado el límite de crédito, también se suman.</li>
+          </ol>
+          <div class="aplazar"><div class="icono">€</div><div>
+            <h4>Puedes aplazar tu recibo cada mes</h4>
+            <p><b>Importe:</b> <span id="txtAplazar"></span></p>
+            <p><b>Cuotas:</b> si se elige una cuota demasiado baja, la deuda puede alargarse más de lo previsto, porque la cuota se destina primero a intereses y comisiones y solo el resto amortiza capital. Usa el crédito de forma responsable.</p>
+          </div></div>
+        </div>
+
+        <div class="pagina" id="pag2"><div class="lateral">Documento de simulación para formación interna · No es un extracto real · Datos ficticios</div><div class="pcab"><div class="pmarca">Extracto de tarjeta<small>Simulador de formación</small></div><div class="pdoc">CRÉDITO<span>Extracto de movimientos</span></div></div>
+          <div class="ptit">A - Movimientos del contrato</div>
+          <div class="subcab">Movimientos y deuda pendiente contrato</div>
+          <table><thead><tr><th>Fecha operación</th><th>Fecha valor</th><th>Concepto</th><th class="d">Importe en euros</th></tr></thead><tbody id="tA"></tbody></table>
+          <div class="ptit">B - Movimientos</div>
+          <div class="subcab">Crédito – TITULAR CLIENTE DE EJEMPLO</div>
+          <table><thead><tr><th>Fecha operación</th><th>Fecha valor</th><th>Concepto</th><th class="d">Importe euros</th></tr></thead><tbody id="tB"></tbody></table>
+          <div class="ptit">C - Comisiones, Gastos e Intereses</div>
+          <div class="subcab">Detalle de gastos, comisiones e intereses - contrato</div>
+          <table><thead><tr><th>Fecha operación</th><th>Concepto</th><th class="d">Importe operación</th><th class="d">Importe mínimo</th><th class="d">Importe fijo</th><th class="d">% aplicado</th><th class="d">Importe total</th></tr></thead><tbody id="tC"></tbody></table>
+        </div>
+
+        <div class="pagina" id="pag3"><div class="lateral">Documento de simulación para formación interna · No es un extracto real · Datos ficticios</div><div class="pcab"><div class="pmarca">Extracto de tarjeta<small>Simulador de formación</small></div><div class="pdoc">CRÉDITO<span>Extracto de movimientos</span></div></div>
+          <div class="ptit">Operaciones Fraccionadas (Compras, Efectivo al Instante, Recibos, Bizum, Transferencias...)</div>
+          <table><thead><tr><th>Fecha</th><th>Descripción</th><th class="d">Importe total</th><th class="d">Cuota</th><th class="d">Importe Amortizado</th><th class="d">Intereses</th><th class="d">Comi-siones</th><th class="d">Total Cuota</th><th class="d">Importe Pendiente</th></tr></thead><tbody id="tF"></tbody></table>
+        </div>
+
+        <div class="pagina" id="pag4"><div class="lateral">Documento de simulación para formación interna · No es un extracto real · Datos ficticios</div><div class="pcab"><div class="pmarca">Extracto de tarjeta<small>Simulador de formación</small></div><div class="pdoc">CRÉDITO<span>Extracto de movimientos</span></div></div>
+          <div class="ptit">Detalle de importe pendiente de pago</div>
+          <div class="p4cab"><span>Titular CLIENTE DE EJEMPLO</span><span>Contrato número 0000 0000 000 0000000</span></div>
+          <table class="p4"><thead><tr><th colspan="2">Datos del contrato</th><th colspan="2">Desglose liquidación periodo actual</th></tr></thead><tbody id="tPend"></tbody></table>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>Extracto simulado <span class="ayuda" style="margin-left:auto">como lo ve el cliente en la App</span></h2>
-        <div class="resumen">
-          <div class="kpi principal"><span>Importe a pagar</span><b id="kPago">–</b></div>
-          <div class="kpi"><span>Pago mínimo</span><b id="kMin">–</b></div>
-          <div class="kpi"><span>Deuda pendiente</span><b id="kPend">–</b></div>
-          <div class="kpi"><span>Disponible</span><b id="kLibre">–</b></div>
-        </div>
+        <h2>Lo que debes ver en este caso</h2>
         <div id="avisos"></div>
-
-        <div class="hoja">
-          <div class="tit">Datos de la tarjeta <i>pág. 1</i></div>
-          <table><tbody id="tDatos"></tbody></table>
-        </div>
-
-        <div class="hoja">
-          <div class="tit">Detalle de importe a pagar por este periodo <i>pág. 1</i></div>
-          <div class="formula" id="tFormula"></div>
-          <table><thead><tr><th>Forma de pago</th><th class="d">Límite</th><th class="d">Exceso límite</th><th class="d">Fecha de cargo</th></tr></thead><tbody id="tForma"></tbody></table>
-        </div>
-
-        <div class="hoja">
-          <div class="tit">A · Movimientos del contrato <i>pág. 2</i></div>
-          <table><tbody id="tA"></tbody></table>
-          <div class="tit" style="margin-top:12px">B · Movimientos de la tarjeta</div>
-          <table><tbody id="tB"></tbody></table>
-          <div class="tit" style="margin-top:12px">C · Comisiones, gastos e intereses</div>
-          <table><thead><tr><th>Concepto</th><th class="d">Importe operación</th><th class="d">%</th><th class="d">Total</th></tr></thead><tbody id="tC"></tbody></table>
-        </div>
-
-        <div class="hoja" id="hojaFracc">
-          <div class="tit">Operaciones fraccionadas <i>pág. 3</i></div>
-          <table><thead><tr><th>Descripción</th><th class="d">Total</th><th class="d">Cuota</th><th class="d">Importe cuota</th><th class="d">Pendiente</th></tr></thead><tbody id="tF"></tbody></table>
-        </div>
-
-        <div class="hoja">
-          <div class="tit">Detalle de importe pendiente de pago <i>pág. 4</i></div>
-          <table><tbody id="tPend"></tbody></table>
-        </div>
       </div>
 
       <div class="card">
@@ -240,17 +295,18 @@ tr.sub td{color:var(--suave);font-size:13px}
 <script>
 const $ = id => document.getElementById(id);
 const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
-const eur = n => r2(n).toLocaleString('es-ES', { style:'currency', currency:'EUR', minimumFractionDigits:2 });
+const miles = n => { const v = r2(n), t = Math.abs(v).toFixed(2).split('.'); return (v < 0 ? '-' : '') + t[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + t[1]; };
+const eur = n => miles(n) + ' €';
 const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
 const vacio = id => String($(id).value).trim() === '';
 const val = el => { const v = parseFloat(String(el.value).replace(',', '.')); return isFinite(v) ? v : 0; };
 
 /* ---------- casos ---------- */
-const BASE = { limite:3000, revolving:'0', forma:'mensual', pct:3, fija:100, tin:18, intereses:'', anterior:265.9, pagado:265.9, ingreso:0,
+const BASE = { limite:3000, revolving:'0', forma:'mensual', pct:3, fija:100, tin:18, intereses:'', intEfe:'', cer:19.56, tdem:8, anterior:265.9, pagado:265.9, ingreso:0,
   compras:[['Supermercado',85.4],['Gasolina',60],['Tienda online',120.5]], efectivo:0, efectivoFracc:false, postCierre:0,
   fraccs:[], hayImpago:false, impagado:0, grpd:39, demora:0, otrasCom:0 };
 const CASOS = [
-  { nombre:'Extracto real (anonimizado)', real:true, datos:{ mes:'2026-10', limite:2800, forma:'fija', fija:100, tin:18, intereses:38.91, anterior:2784.86, pagado:227.79, ingreso:4,
+  { nombre:'Extracto real (anonimizado)', real:true, datos:{ mes:'2026-10', limite:2800, forma:'fija', fija:100, tin:18, cer:19.26, intereses:0.40, intEfe:38.51, anterior:2784.86, pagado:227.79, ingreso:4,
       compras:[], efectivo:180, fraccs:[['Financiar efectivo al instante',180,3,3]] } },
   { nombre:'Mensual sencillo', datos:{} },
   { nombre:'Cuota fija suficiente', datos:{ limite:4000, forma:'fija', fija:150, anterior:1200, pagado:150, compras:[['Ropa',80],['Restaurante',45.6]] } },
@@ -262,7 +318,7 @@ const CASOS = [
 ];
 function cargarCaso(c){
   const d = Object.assign({}, BASE, c.datos);
-  ['limite','pct','fija','tin','intereses','anterior','pagado','ingreso','efectivo','postCierre','impagado','grpd','demora','otrasCom'].forEach(k => $(k).value = d[k]);
+  ['limite','pct','fija','tin','cer','tdem','intereses','intEfe','anterior','pagado','ingreso','efectivo','postCierre','impagado','grpd','demora','otrasCom'].forEach(k => $(k).value = d[k]);
   if (d.mes) $('mes').value = d.mes;
   $('revolving').value = d.revolving; $('forma').value = d.forma;
   $('efectivoFracc').checked = d.efectivoFracc; $('hayImpago').checked = d.hayImpago;
@@ -332,8 +388,10 @@ function calcular(){
   const saldoDeuda = Math.max(0, r2(anterior - pagadoDev + operaciones));
   const saldoAplazado = Math.max(0, r2(anterior - pagado - ingreso));
   const tin = num('tin');
-  const intAuto = forma === 'mensual' ? 0 : r2(saldoAplazado * tin / 100 / 12);
-  const intereses = forma === 'mensual' ? 0 : (vacio('intereses') ? intAuto : num('intereses'));
+  const auto = vacio('intereses') && vacio('intEfe');
+  const intEfe = forma === 'mensual' ? 0 : num('intEfe');
+  const intAp = forma === 'mensual' ? 0 : (auto ? r2(saldoAplazado * tin / 100 / 12) : num('intereses'));
+  const intereses = r2(intEfe + intAp);
 
   // Exceso de límite al cierre
   const comPrevias = r2(comEfe + grpd + otras);
@@ -369,47 +427,63 @@ function calcular(){
 
   /* ---- pintar ---- */
   const practica = $('modoPractica').checked;
-  $('kPago').textContent = eur(pago); $('bPago').textContent = practica ? '¿…?' : eur(pago);
-  $('kMin').textContent = eur(minimo); $('kPend').textContent = eur(pendiente); $('kLibre').textContent = eur(libre);
+  $('bPago').textContent = practica ? '¿…?' : eur(pago);
   const filas = (id, rows) => $(id).innerHTML = rows.map(r => `<tr class="${r[2] || ''}"><td>${r[0]}</td><td class="d">${r[1]}</td></tr>`).join('');
   const nombreForma = forma === 'mensual' ? 'PAGO MENSUAL' : forma === 'fija' ? `PAGO APLAZADO EN CUOTAS FIJAS ${eur(Math.max(25, num('fija')))}` : `PAGO APLAZADO PORCENTUAL ${Math.max(pctMin, num('pct'))} %`;
+  const F = d => d ? d.toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric' }).replace(/\//g, '-') : '–';
+  const S = d => d ? corta(d) : '–';
+  const nE = v => miles(v);
+  const pc = v => Number(v).toLocaleString('es-ES', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const cargoTxt = f ? String(f.cargo.getDate()).padStart(2, '0') + ' DE ' + f.cargo.toLocaleDateString('es-ES', { month:'long' }).toUpperCase() : '–';
+  const periodo = f ? `${S(f.cierreAnt)} A ${S(f.cierre)}` : '–';
+  const CUENTA = 'ES0000000000*******00000';
+  const dia = n => { if (!f) return null; const d = new Date(f.cierre.getFullYear(), f.cierre.getMonth(), n); return d > f.cierre ? new Date(f.cierre) : d; };
+  const primerHabil = f ? (() => { const d = new Date(f.cierre.getFullYear(), f.cierre.getMonth(), 1); while (!habil(d)) d.setDate(d.getDate() + 1); return d; })() : null;
 
-  filas('tDatos', [
-    ['Periodo de liquidación', f ? `${corta(f.cierreAnt)} a ${corta(f.cierre)}` : '–'],
-    ['Fecha de cargo', f ? larga(f.cargo) : '–'],
-    ['Importe a pagar', `<b>${eur(pago)}</b>`]
-  ]);
-  $('tFormula').innerHTML = `<div>Importe a amortizar<b>${eur(amortizar)}</b></div><div>+ Comisiones y gastos<b>${eur(comisiones)}</b></div><div>+ Intereses<b>${eur(intereses)}</b></div><div>+ Intereses de demora<b>${eur(demora)}</b></div><div class="igual">= Importe a pagar<b>${eur(pago)}</b></div>`;
-  $('tForma').innerHTML = `<tr><td>${nombreForma}</td><td class="d">${eur(limite)}</td><td class="d">${exceso ? eur(exceso) : '—'}</td><td class="d">${f ? corta(f.cargo) : '–'}</td></tr>`;
+  // Página 1
+  $('tDatos').innerHTML = [['Contrato número', '0000 0000 000 0000000'], ['Periodo de liquidación', periodo], ['Fecha de cargo', `<b>${cargoTxt}</b>`], ['Importe a Pagar', `<b>${eur(pago)}</b>`], ['Cuenta de Cargo', CUENTA]]
+    .map(r => `<tr><td class="et">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  const cab = ['Importe a amortizar', 'Comisiones y gastos (C)', 'Intereses (C)', 'Intereses de demora (C)', 'Importe a pagar'], vs = [amortizar, comisiones, intereses, demora, pago], ops = ['+', '+', '+', '='];
+  $('tFormula').innerHTML = '<tr>' + cab.map((c, i) => `<th>${c}</th>` + (i < 4 ? `<td class="op" rowspan="2">${ops[i]}</td>` : '')).join('') + '</tr><tr>' + vs.map(v => `<td>${eur(v)}</td>`).join('') + '</tr>';
+  $('tForma').innerHTML = `<tr><td>${nombreForma}</td><td>${eur(limite)}</td><td>${exceso ? nE(exceso) : ''}</td><td>${cargoTxt}</td></tr>`;
+  $('pctNota').textContent = pctMin + ' %';
+  $('txtAplazar').textContent = `si quieres cambiar el importe del recibo a pagar el ${f ? S(f.cargo) : 'día de cargo'}, puedes hacerlo desde la Banca Online o la App antes de la fecha de cargo, con «Aplazar recibo» o eligiendo una modalidad de pago aplazado según las condiciones de tu contrato. El importe mínimo a pagar es siempre 25,00 €.`;
 
-  const a = [['SALDO ANTERIOR', eur(anterior)]];
-  if (pagado) a.push(['PAGO (recibo anterior)', eur(-pagado)]);
-  if (ingreso) a.push(['INGRESO DE TARJETA', eur(-ingreso)]);
-  filas('tA', a);
-  const b = movs.filter(m => m.v).map(m => [m.v < 0 ? 'DEVOLUCIÓN ' + m.t.toUpperCase() : m.t.toUpperCase(), eur(m.v)]);
-  if (efectivo) b.push(['EFECTIVO AL INSTANTE', eur(efectivo)]);
-  fraccs.forEach(x => b.push([`CUOTA FRACCIONAR ${x.t.toUpperCase()}`, eur(x.cuota)]));
-  filas('tB', b.length ? b : [['Sin movimientos en el periodo', '—', 'sub']]);
-  const c = [];
-  if (comEfe) c.push(['Comisión efectivo al instante', eur(efectivo), '3 %', eur(comEfe)]);
-  if (comExc) c.push(['Comisión exceso límite crédito', eur(exceso), '4 % (mín. 9 €)', eur(comExc)]);
-  if (grpd) c.push(['Comisión por impago', eur(impagado), '—', eur(grpd)]);
-  if (otras) c.push(['Otras comisiones y gastos', '—', '—', eur(otras)]);
-  if (intereses) c.push([`Intereses pago aplazado${vacio('intereses') ? ' (aprox.)' : ''}`, eur(saldoAplazado), tin + ' %', eur(intereses)]);
-  if (demora) c.push(['Intereses de demora', eur(impagado), '—', eur(demora)]);
-  $('tC').innerHTML = c.length ? c.map(r => `<tr><td>${r[0]}</td><td class="d">${r[1]}</td><td class="d">${r[2]}</td><td class="d">${r[3]}</td></tr>`).join('') : '<tr class="sub"><td colspan="4">Sin comisiones ni intereses</td></tr>';
-  $('hojaFracc').classList.toggle('oculto', !fraccs.length);
-  $('tF').innerHTML = fraccs.map(x => `<tr><td>${x.t}</td><td class="d">${eur(x.total)}</td><td class="d">${x.n} de ${x.cuotas}</td><td class="d">${eur(x.cuota)}</td><td class="d">${eur(x.pendiente)}</td></tr>`).join('');
-  filas('tPend', [
-    ['Importe extracto anterior', eur(anterior)],
-    ['Importe pagado y devoluciones', eur(-pagadoDev)],
-    ['Importe operaciones realizadas', eur(operaciones)],
-    ['Saldo total al cierre (con intereses, comisiones y cuotas)', eur(saldoTotal), 'sub'],
-    ['− Importe a pagar este mes', eur(-pago), 'sub'],
-    ...(pendFracc ? [['+ Pendiente de operaciones fraccionadas', eur(pendFracc), 'sub']] : []),
-    ['Importe deuda pendiente', eur(pendiente), 'total'],
-    ...(forma !== 'mensual' ? [['Tipo de interés nominal anual', tin.toLocaleString('es-ES') + ' %', 'sub']] : [])
-  ]);
+  // Página 2
+  const fila4 = r => `<tr><td>${F(r[0])}</td><td>${F(r[1] || r[0])}</td><td>${r[2]}</td><td class="d">${r[3]}</td></tr>`;
+  const A = [];
+  if (ingreso) { const d = dia(15), v = d && new Date(d); if (v) v.setDate(v.getDate() + 1); A.push([d, v, 'INGRESO DE TARJETA', eur(-ingreso)]); }
+  A.push([f && f.cierreAnt, null, 'SALDO ANTERIOR', eur(anterior)]);
+  if (pagado) A.push([primerHabil, null, 'PAGO', eur(-pagado)]);
+  $('tA').innerHTML = A.map(fila4).join('');
+  const B = []; let k = 0;
+  movs.filter(m => m.v).forEach(m => B.push([dia(Math.min(27, 3 + 4 * k++)), null, (m.v < 0 ? 'DEVOLUCIÓN ' : '') + m.t.toUpperCase(), nE(m.v)]));
+  if (efectivo) B.push([dia(15), null, 'EFECTIVO AL INSTANTE', nE(efectivo)]);
+  fraccs.forEach(x => B.push([f && f.cierre, null, 'CUOTA FRACCIONAR COMPRA ' + x.t.toUpperCase(), nE(x.cuota)]));
+  B.sort((x, y) => (x[0] || 0) - (y[0] || 0));
+  $('tB').innerHTML = B.length ? B.map(fila4).join('') : '<tr><td colspan="4">&nbsp;</td></tr>';
+  const C = [], cie = f && f.cierre;
+  if (comEfe) C.push([dia(15), 'COMISION EFECTIVO AL INSTANTE', eur(efectivo), '3,00 €', '', '3,00', eur(comEfe)]);
+  if (comExc) C.push([cie, 'COMISION EXCESO LIMITE CREDITO', eur(exceso), '9,00 €', '', '4,00', eur(comExc)]);
+  if (grpd) C.push([dia(5), 'COMISION POR IMPAGO', eur(impagado), '', eur(grpd), '', eur(grpd)]);
+  if (otras) C.push([cie, 'OTRAS COMISIONES Y GASTOS', '', '', eur(otras), '', eur(otras)]);
+  if (intEfe) C.push([cie, 'INTERESES EFECTIVO AL INSTANTE', eur(saldoAplazado), '', '', pc(tin), eur(intEfe)]);
+  if (intAp) C.push([cie, 'INTERESES PAGO APLAZADO' + (auto ? ' (aprox.)' : ''), intEfe ? '' : eur(saldoAplazado), '', '', pc(tin), eur(intAp)]);
+  if (demora) C.push([cie, 'INTERESES DE DEMORA', eur(impagado), '', '', pc(num('tdem')), eur(demora)]);
+  $('tC').innerHTML = C.length ? C.map(r => `<tr><td>${F(r[0])}</td><td>${r[1]}</td><td class="d">${r[2] || '–'}</td><td class="d">${r[3] || '–'}</td><td class="d">${r[4] || '–'}</td><td class="d">${r[5] || '–'}</td><td class="d">${r[6]}</td></tr>`).join('')
+    : '<tr><td colspan="7">Sin comisiones, gastos ni intereses en este periodo</td></tr>';
+
+  // Página 3
+  $('pag3').classList.toggle('oculto', !fraccs.length);
+  $('tF').innerHTML = fraccs.map(x => `<tr><td>${F(f && f.cierre)}</td><td>${x.t.toUpperCase()}</td><td class="d">${eur(x.total)}</td><td class="d">${x.n} de ${x.cuotas}</td><td class="d">${eur(x.cuota)}</td><td class="d">${eur(0)}</td><td class="d">${eur(0)}</td><td class="d">${eur(x.cuota)}</td><td class="d">${eur(x.pendiente)}</td></tr>`).join('');
+
+  // Página 4
+  const izq = [['Periodo de liquidación', periodo], ['Fecha de cargo', cargoTxt], ['Cuenta de cargo', CUENTA], ['Forma de pago', nombreForma],
+    ['Tipo interés nominal anual financiación', (forma === 'mensual' ? '0,00' : pc(tin)) + '%'], ['Coste Efectivo Remanente (CER)', (forma === 'mensual' ? '0,00' : pc(num('cer'))) + '%'], ['Tipo interés de demora', pc(num('tdem')) + '%']];
+  const der = [['Importe extracto anterior', eur(anterior)], ['Importe pagado y devoluciones', eur(-pagadoDev)], ['Importe aplazado mes anterior', eur(saldoTotal)], ['Importe Operaciones realizadas', eur(operaciones)], ['Importe Deuda Pendiente', eur(pendiente)]];
+  $('tPend').innerHTML = Array.from({ length:9 }, (_, i) => { const x = izq[i] || ['&nbsp;', ''], y = der[i] || ['', '']; return `<tr><td class="l">${x[0]}</td><td>${x[1]}</td><td class="l">${y[0]}</td><td class="d"><b>${y[1]}</b></td></tr>`; }).join('');
+  ajustar();
+
   filas('tMin', [
     [`${pctMin} % del saldo de deuda (${eur(saldoDeuda)})`, eur(parteMin)],
     ['+ Intereses', eur(intereses)], ['+ Comisiones y gastos', eur(comisiones)],
@@ -430,7 +504,7 @@ function calcular(){
   if (cuotasF) av.push(['', `<b>Operaciones fraccionadas:</b> este mes se suma la cuota de ${eur(cuotasF)}. Se ve en la página de «Operaciones fraccionadas».`]);
   if (num('postCierre') > 0) av.push(['verde', `Las compras hechas después del cierre (${eur(num('postCierre'))}) <b>no entran en este extracto</b>: saldrán en el siguiente.`]);
   if (forma === 'mensual') av.push(['verde', 'Pago mensual: <b>sin intereses</b> (0 % TIN / 0 % TAE).']);
-  if (forma !== 'mensual' && vacio('intereses')) av.push(['', 'Intereses calculados de forma aproximada (saldo aplazado × TIN / 12). En el extracto real se calculan por días.']);
+  if (forma !== 'mensual' && auto) av.push(['', 'Intereses calculados de forma aproximada (saldo aplazado × TIN / 12). En el extracto real se calculan por días.']);
   $('avisos').innerHTML = av.map(([cl, t]) => `<div class="aviso ${cl}">${t}</div>`).join('');
 
   // guion
@@ -452,6 +526,8 @@ function calcular(){
 /* ---------- modo práctica ---------- */
 $('modoPractica').onchange = () => { const on = $('modoPractica').checked; $('resultados').classList.toggle('tapado', on); $('revelar').classList.toggle('oculto', !on); calcular(); };
 $('revelar').onclick = () => { $('resultados').classList.remove('tapado'); $('revelar').classList.add('oculto'); $('modoPractica').checked = false; calcular(); };
+function ajustar(){ const v = $('visor'); if (!v) return; const z = Math.min(1, v.clientWidth / 780); document.querySelectorAll('.pagina').forEach(p => p.style.zoom = z); }
+addEventListener('resize', ajustar);
 $('irResultado').onclick = () => $('resultados').parentElement.scrollIntoView({ behavior:'smooth' });
 
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calcular));
