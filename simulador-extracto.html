@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulador de extracto</title>
+<style>
+:root{--rojo:#EC0000;--rojo2:#B30000;--rosa:#FFF1F1;--fondo:#F4F1F2;--texto:#2B2B2B;--suave:#6B6B6B;--linea:#EADADA;--ok:#0E7A3E;--aviso:#F2A900}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+header{background:linear-gradient(135deg,#EC0000,#B30000);color:#fff;padding:18px 16px 16px}
+header .eti{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+header h1{margin:8px 0 4px;font-size:24px;line-height:1.15}
+header p{margin:0;opacity:.9;font-size:14px}
+.envoltura{max-width:1180px;margin:0 auto;padding:14px 12px 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.envoltura{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(120,0,0,.06)}
+.card+.card{margin-top:14px}
+h2{margin:0 0 10px;font-size:17px;color:var(--rojo2);display:flex;align-items:center;gap:8px}
+h2 .n{width:24px;height:24px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+label{display:block;font-size:13px;font-weight:600;color:#444;margin:10px 0 4px}
+.ayuda{font-weight:400;color:var(--suave);font-size:12px}
+input[type=number],input[type=month],select{width:100%;font:inherit;padding:9px 11px;border:1px solid #DCCFCF;border-radius:10px;background:#fff;color:inherit}
+input:focus,select:focus{outline:2px solid #FFB3B3;border-color:var(--rojo)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos>div>label{margin-top:10px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;font-weight:600}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--rojo)}
+.casos{display:flex;flex-wrap:wrap;gap:6px}
+.casos button,.btn{border:0;border-radius:99px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:var(--rosa);color:var(--rojo2)}
+.casos button:hover{background:#FFE0E0}
+.btn-rojo{background:var(--rojo);color:#fff}
+.btn-gris{background:#EEE9EA;color:#333}
+.compras .fila{display:grid;grid-template-columns:1fr 110px 34px;gap:6px;margin-top:6px}
+.compras input[type=text]{width:100%;font:inherit;padding:8px 10px;border:1px solid #DCCFCF;border-radius:10px}
+.quitar{border:0;background:#F3EDEE;border-radius:10px;cursor:pointer;font-size:16px;color:#777}
+.resumen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.resumen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--rosa);border-radius:14px;padding:12px}
+.kpi span{display:block;font-size:12px;color:var(--suave);font-weight:600}
+.kpi b{display:block;font-size:21px;margin-top:2px;color:#1d1d1d;font-variant-numeric:tabular-nums}
+.kpi.principal{background:var(--rojo);color:#fff}
+.kpi.principal span{color:rgba(255,255,255,.85)}.kpi.principal b{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td{padding:7px 4px;border-top:1px solid var(--linea)}
+td:last-child:not([colspan]){text-align:right;white-space:nowrap}
+tr.total td{font-weight:800;border-top:2px solid #333}
+tr.sub td{color:var(--suave);font-size:13px}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso{border-left:5px solid var(--aviso);background:#FFF7E0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.aviso.rojo{border-color:var(--rojo);background:#FFF0F0}
+.aviso.verde{border-color:var(--ok);background:#ECF8F1}
+.guion{counter-reset:p;list-style:none;margin:0;padding:0}
+.guion li{position:relative;padding:10px 12px 10px 46px;border-radius:12px;background:#FAF7F7;margin-top:8px}
+.guion li:before{counter-increment:p;content:counter(p);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.guion b.fase{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--rojo2)}
+.guion q{font-style:italic}
+.practica{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.oculto{display:none!important}
+.tapado{filter:blur(7px);pointer-events:none;user-select:none}
+.nota{font-size:12px;color:var(--suave);margin-top:10px}
+.barra{display:none}
+@media (max-width:900px){
+  .barra{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}
+  .barra b{font-size:18px}
+  .barra button{border:0;border-radius:99px;background:var(--rojo);color:#fff;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="eti">Herramienta de práctica · Mundo Tarjetas</span>
+  <h1>Simulador de extracto de tarjeta de crédito</h1>
+  <p>Cambia los datos, mira cómo se calcula el extracto y practica cómo explicárselo al cliente.</p>
+</header>
+
+<div class="barra" id="barra"><span>Se le cobra <b id="bPago">–</b></span><button type="button" id="irResultado">Ver resultado ↓</button></div>
+<div class="envoltura">
+  <!-- ===================== DATOS ===================== -->
+  <div>
+    <div class="card">
+      <h2>Casos para practicar</h2>
+      <div class="casos" id="casos"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">1</span>Tarjeta y forma de pago</h2>
+      <label>Mes del extracto</label>
+      <input type="month" id="mes">
+      <div class="dos">
+        <div><label>Límite de crédito (€)</label><input type="number" id="limite" min="0" step="50"></div>
+        <div><label>Tipo de tarjeta</label><select id="revolving"><option value="0">Normal</option><option value="1">Revolving</option></select></div>
+      </div>
+      <label>Forma de pago</label>
+      <select id="forma">
+        <option value="mensual">Mensual (pago total, sin intereses)</option>
+        <option value="porcentual">Aplazado – porcentual</option>
+        <option value="fija">Aplazado – cuota fija</option>
+      </select>
+      <div id="bloquePct"><label>Porcentaje elegido (%) <span class="ayuda">· mínimo 3 % (5 % revolving)</span></label><input type="number" id="pct" min="3" max="100" step="1"></div>
+      <div id="bloqueFija"><label>Cuota fija (€) <span class="ayuda">· mínimo 25 €</span></label><input type="number" id="fija" min="25" step="5"></div>
+      <div id="bloqueInt"><label>Intereses del periodo (€) <span class="ayuda">· solo con pago aplazado; según el TIN de la tarjeta</span></label><input type="number" id="intereses" min="0" step="0.01"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span>Saldo y pagos</h2>
+      <div class="dos">
+        <div><label>Deuda del extracto anterior (€)</label><input type="number" id="anterior" min="0" step="0.01"></div>
+        <div><label>Pagado el día 1 (€)</label><input type="number" id="pagado" min="0" step="0.01"></div>
+      </div>
+      <label>Ingreso en tarjeta durante el mes (€) <span class="ayuda">· amortiza deuda y libera disponible</span></label>
+      <input type="number" id="ingreso" min="0" step="0.01">
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span>Movimientos del mes</h2>
+      <div class="compras" id="compras"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-gris" id="addCompra" type="button">+ Compra</button>
+        <button class="btn btn-gris" id="addDevol" type="button">+ Devolución</button>
+      </div>
+      <label>Efectivo al instante (€) <span class="ayuda">· mínimo 100 €; comisión 3 % (sin comisión si se fracciona)</span></label>
+      <div class="dos" style="align-items:end">
+        <input type="number" id="efectivo" min="0" step="10">
+        <label class="check" style="margin:0"><input type="checkbox" id="efectivoFracc"> Fraccionado</label>
+      </div>
+      <label>Compras hechas después del cierre (€) <span class="ayuda">· van al extracto siguiente</span></label>
+      <input type="number" id="postCierre" min="0" step="0.01">
+    </div>
+
+    <div class="card">
+      <h2><span class="n">4</span>Financiación y casos especiales</h2>
+      <label>Cuotas de Pago Fácil pendientes este mes (€) <span class="ayuda">· cuota mínima 18 €</span></label>
+      <input type="number" id="pagoFacil" min="0" step="0.01">
+      <label class="check"><input type="checkbox" id="hayImpago"> El extracto anterior quedó impagado más de 3 días</label>
+      <div id="bloqueImpago" class="dos">
+        <div><label>Importe que quedó sin pagar (€)</label><input type="number" id="impagado" min="0" step="0.01"></div>
+        <div><label>Comisión de impago (€)</label><input type="number" id="grpd" min="0" step="1"></div>
+      </div>
+      <div class="dos">
+        <div><label>Comisión por excedido (€) <span class="ayuda">· según tarifa</span></label><input type="number" id="comExcedido" min="0" step="1"></div>
+        <div><label>Otras comisiones (€)</label><input type="number" id="otrasCom" min="0" step="0.01"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESULTADO ===================== -->
+  <div>
+    <div class="card">
+      <div class="practica">
+        <label class="check" style="margin:0"><input type="checkbox" id="modoPractica"> Modo práctica: ocultar los resultados</label>
+        <button class="btn btn-rojo oculto" id="revelar" type="button">Ver la solución</button>
+      </div>
+      <div class="nota" id="notaPractica">Activa el modo práctica, explica el caso en voz alta o por escrito y luego pulsa «Ver la solución».</div>
+    </div>
+
+    <div id="resultados">
+      <div class="card">
+        <h2>Resumen del extracto</h2>
+        <div class="resumen">
+          <div class="kpi principal"><span>Se le cobra</span><b id="kPago">–</b></div>
+          <div class="kpi"><span>Dispuesto al cierre</span><b id="kDisp">–</b></div>
+          <div class="kpi"><span>Pago mínimo</span><b id="kMin">–</b></div>
+          <div class="kpi"><span>Disponible tras el cargo</span><b id="kLibre">–</b></div>
+        </div>
+        <div class="fechas" style="margin-top:12px">
+          <div class="kpi" style="background:#F6F3F3"><span>Cierre del extracto</span><b id="fCierre" style="font-size:16px">–</b></div>
+          <div class="kpi" style="background:#F6F3F3"><span>Cargo en cuenta</span><b id="fCargo" style="font-size:16px">–</b></div>
+        </div>
+        <div id="avisos"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cómo se calcula</h2>
+        <table id="tablaDisp"></table>
+        <h2 style="margin-top:16px">Pago mínimo</h2>
+        <table id="tablaMin"></table>
+        <h2 style="margin-top:16px">Importe a cobrar</h2>
+        <table id="tablaPago"></table>
+      </div>
+
+      <div class="card">
+        <h2>Cómo explicárselo al cliente</h2>
+        <ol class="guion" id="guion"></ol>
+        <div class="nota">Recuerda: <b>tranquilizar → comprobar → explicar → cerrar</b>. Di «importe mensual de la tarjeta» en lugar de «liquidación».</div>
+      </div>
+    </div>
+
+    <div class="nota">Simulador de formación con las reglas vistas en «Mundo Tarjetas II». Los importes son orientativos: los tipos, comisiones y fechas reales dependen del contrato y del calendario (las fechas no tienen en cuenta festivos). No uses datos reales de clientes.</div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const eur = n => (Math.round(n * 100) / 100).toLocaleString('es-ES', { style:'currency', currency:'EUR' });
+const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
+const r2 = n => Math.round(n * 100) / 100;
+
+/* ---------- casos predefinidos ---------- */
+const BASE = { limite:3000, revolving:'0', forma:'mensual', pct:3, fija:100, intereses:0, anterior:0, pagado:0, ingreso:0,
+  compras:[['Supermercado',85.4],['Gasolina',60],['Tienda online',120.5]], efectivo:0, efectivoFracc:false, postCierre:0,
+  pagoFacil:0, hayImpago:false, impagado:0, grpd:39, comExcedido:0, otrasCom:0 };
+const CASOS = [
+  { nombre:'Mensual sencillo', datos:{} },
+  { nombre:'Cuota fija < pago mínimo', datos:{ limite:2000, forma:'fija', fija:100, intereses:20.9, anterior:1950, pagado:100,
+      compras:[['Compra electrónica',85],['Restaurante',58.6]], comExcedido:9 } },
+  { nombre:'Porcentual 10 %', datos:{ limite:3000, forma:'porcentual', pct:10, intereses:24.5, anterior:1709.79, pagado:170.97,
+      compras:[['Compra',160.2],['Compra',54.6],['Compra',6.86]] } },
+  { nombre:'Excedido', datos:{ limite:1500, forma:'porcentual', pct:3, intereses:18, anterior:1450, pagado:43.5,
+      compras:[['Viaje',95],['Ropa',40]], comExcedido:9 } },
+  { nombre:'Impago', datos:{ limite:2500, forma:'fija', fija:100, intereses:12, anterior:900, pagado:110,
+      compras:[['Farmacia',22.3],['Supermercado',64]], hayImpago:true, impagado:4.6, grpd:39 } },
+  { nombre:'Efectivo al instante', datos:{ limite:3000, compras:[['Supermercado',45]], efectivo:600 } },
+  { nombre:'Pago Fácil + devolución', datos:{ limite:3000, forma:'mensual', compras:[['Zapatillas',89.9],['Devolución tienda',-35]], pagoFacil:52.3 } },
+  { nombre:'Compra tras el cierre', datos:{ compras:[['Supermercado',70]], postCierre:386 } }
+];
+
+function cargarCaso(c){
+  const d = Object.assign({}, BASE, c.datos);
+  ['limite','pct','fija','intereses','anterior','pagado','ingreso','efectivo','postCierre','pagoFacil','impagado','grpd','comExcedido','otrasCom'].forEach(k => $(k).value = d[k]);
+  $('revolving').value = d.revolving; $('forma').value = d.forma;
+  $('efectivoFracc').checked = d.efectivoFracc; $('hayImpago').checked = d.hayImpago;
+  $('compras').innerHTML = ''; d.compras.forEach(([t, v]) => filaCompra(t, v));
+  calcular();
+}
+CASOS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c.nombre; b.onclick = () => cargarCaso(c); $('casos').appendChild(b); });
+
+/* ---------- compras ---------- */
+function filaCompra(texto, importe){
+  const f = document.createElement('div'); f.className = 'fila';
+  f.innerHTML = '<input type="text" placeholder="Concepto"><input type="number" step="0.01" placeholder="€"><button class="quitar" type="button" title="Quitar">✕</button>';
+  f.children[0].value = texto || ''; f.children[1].value = importe == null ? '' : importe;
+  f.children[2].onclick = () => { f.remove(); calcular(); };
+  f.querySelectorAll('input').forEach(i => i.addEventListener('input', calcular));
+  $('compras').appendChild(f);
+}
+$('addCompra').onclick = () => { filaCompra('Compra', ''); };
+$('addDevol').onclick = () => { filaCompra('Devolución', -0); };
+
+/* ---------- fechas: cierre penúltimo día hábil, cargo primer día hábil del mes siguiente ---------- */
+const habil = d => d.getDay() !== 0 && d.getDay() !== 6;
+function fechas(){
+  const [a, m] = ($('mes').value || '').split('-').map(Number);
+  if (!a) return null;
+  const habiles = [];
+  for (let d = new Date(a, m, 0); habiles.length < 2; d.setDate(d.getDate() - 1)) if (habil(d)) habiles.push(new Date(d));
+  const cargo = new Date(a, m, 1); while (!habil(cargo)) cargo.setDate(cargo.getDate() + 1);
+  return { cierre: habiles[1], cargo };
+}
+const fmtF = d => d.toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long' });
+
+/* ---------- cálculo ---------- */
+function calcular(){
+  const forma = $('forma').value, rev = $('revolving').value === '1';
+  $('bloquePct').classList.toggle('oculto', forma !== 'porcentual');
+  $('bloqueFija').classList.toggle('oculto', forma !== 'fija');
+  $('bloqueInt').classList.toggle('oculto', forma === 'mensual');
+  $('bloqueImpago').classList.toggle('oculto', !$('hayImpago').checked);
+
+  const movs = [...$('compras').children].map(f => ({ t: f.children[0].value || 'Movimiento', v: parseFloat(String(f.children[1].value).replace(',', '.')) || 0 }));
+  const compras = movs.filter(m => m.v > 0).reduce((s, m) => s + m.v, 0);
+  const devol = -movs.filter(m => m.v < 0).reduce((s, m) => s + m.v, 0);
+  const limite = num('limite'), anterior = num('anterior'), pagado = Math.min(num('pagado'), anterior), ingreso = num('ingreso');
+  const efectivo = num('efectivo'), comEfectivo = efectivo > 0 && !$('efectivoFracc').checked ? r2(efectivo * 0.03) : 0;
+  const intereses = forma === 'mensual' ? 0 : num('intereses');
+  const pagoFacil = num('pagoFacil');
+  const impago = $('hayImpago').checked, impagado = impago ? num('impagado') : 0, grpd = impago ? num('grpd') : 0;
+  const otras = num('otrasCom');
+
+  // Dispuesto al cierre (lo que el cliente debe a la tarjeta)
+  const dispuesto = Math.max(0, r2(anterior - pagado + compras - devol + efectivo + comEfectivo - ingreso));
+  const excedido = Math.max(0, r2(dispuesto + intereses - limite));
+  const comExc = excedido > 0 ? num('comExcedido') : 0;
+  const comisiones = r2(comExc + grpd + otras);
+
+  // Pago mínimo = 3 % (5 % revolving) del dispuesto + intereses + comisiones + impagados + Pago Fácil + excedido
+  const pctMin = rev ? 5 : 3;
+  const parteMin = r2(dispuesto * pctMin / 100);
+  const pagoMinimo = r2(parteMin + intereses + comisiones + impagado + pagoFacil + excedido);
+  const totalDeuda = r2(dispuesto + intereses + comisiones + impagado + pagoFacil);
+
+  // Importe que se cobra según la forma de pago
+  let pago, detallePago = [], motivo = '';
+  if (forma === 'mensual'){
+    pago = totalDeuda;
+    detallePago = [['Todo lo dispuesto (sin intereses)', dispuesto], ['Comisiones', comisiones], ['Importe impagado anterior', impagado], ['Cuotas de Pago Fácil', pagoFacil]];
+    motivo = 'Con pago mensual se cobra todo lo del mes, sin intereses.';
+  } else if (forma === 'porcentual'){
+    const pct = Math.max(num('pct'), pctMin);
+    const cuota = r2(dispuesto * pct / 100 + intereses + comisiones + impagado + pagoFacil + excedido);
+    pago = Math.max(cuota, pagoMinimo, Math.min(25, totalDeuda));
+    detallePago = [[pct + ' % del dispuesto', r2(dispuesto * pct / 100)], ['Intereses', intereses], ['Comisiones', comisiones], ['Impagado anterior', impagado], ['Cuotas de Pago Fácil', pagoFacil], ['Excedido (no se aplaza)', excedido]];
+    motivo = pago > cuota ? 'Se aplica el mínimo, porque la cuota calculada era menor.' : 'Se cobra el porcentaje elegido más intereses y comisiones.';
+  } else {
+    const fija = Math.max(num('fija'), 25);
+    pago = Math.max(fija, pagoMinimo);
+    detallePago = [['Cuota fija elegida', fija], ['Pago mínimo del mes', pagoMinimo]];
+    motivo = pagoMinimo > fija ? 'El pago mínimo es mayor que la cuota fija: este mes se cobra el pago mínimo.' : 'Se cobra la cuota fija elegida.';
+  }
+  pago = r2(Math.min(pago, totalDeuda));   // nunca más de lo que se debe
+  const pendiente = Math.max(0, r2(totalDeuda - pago));
+  const capitalPagado = Math.max(0, pago - intereses - comisiones - impagado - pagoFacil);
+  const libre = r2(limite - Math.max(0, dispuesto - capitalPagado));
+
+  /* ---- pintar ---- */
+  $('kPago').textContent = eur(pago); $('bPago').textContent = $('modoPractica').checked ? '¿…?' : eur(pago); $('kDisp').textContent = eur(dispuesto);
+  $('kMin').textContent = eur(pagoMinimo); $('kLibre').textContent = eur(Math.max(0, libre));
+  const f = fechas();
+  $('fCierre').textContent = f ? fmtF(f.cierre) : '–'; $('fCargo').textContent = f ? fmtF(f.cargo) : '–';
+
+  const tabla = (id, filas, total) => {
+    $(id).innerHTML = filas.filter(r => r[1] !== 0 || r[2]).map(([t, v, sub]) => `<tr class="${sub ? 'sub' : ''}"><td>${t}</td><td>${eur(v)}</td></tr>`).join('') +
+      (total ? `<tr class="total"><td>${total[0]}</td><td>${eur(total[1])}</td></tr>` : '');
+  };
+  tabla('tablaDisp', [['Deuda del extracto anterior', anterior, true], ['− Pagado el día 1', -pagado], ['+ Compras del mes', compras], ['− Devoluciones', -devol],
+    ['+ Efectivo al instante', efectivo], ['+ Comisión efectivo (3 %)', comEfectivo], ['− Ingreso en tarjeta', -ingreso]], ['Dispuesto al cierre', dispuesto]);
+  tabla('tablaMin', [[pctMin + ' % del dispuesto' + (rev ? ' (revolving)' : ''), parteMin, true], ['Intereses', intereses], ['Comisión por excedido', comExc], ['Comisión de impago', grpd],
+    ['Otras comisiones', otras], ['Impagado anterior', impagado], ['Cuotas de Pago Fácil', pagoFacil], ['Excedido', excedido]], ['Pago mínimo', pagoMinimo]);
+  tabla('tablaPago', detallePago.map(([t, v]) => [t, v, true]), ['Se cobra en cuenta', pago]);
+  $('tablaPago').insertAdjacentHTML('beforeend', `<tr class="sub"><td colspan="2" style="text-align:left">${motivo}${pendiente > 0 ? ' Queda pendiente para los próximos meses: <b>' + eur(pendiente) + '</b>.' : ''}</td></tr>`);
+
+  // avisos
+  const av = [];
+  if (excedido > 0) av.push(['rojo', `<b>Excedido de ${eur(excedido)}</b>: supera el límite al cierre. Lleva comisión, no se puede aplazar y entra entero en el pago mínimo. Si se regulariza <b>antes del cierre</b>, no se cobra la comisión.`]);
+  if (impago) av.push(['rojo', `<b>Impago</b>: al quedar más de 3 días sin pagar se cobra la comisión de impago (${eur(grpd)}). Lo pendiente (${eur(impagado)}) entra en el pago mínimo, se cobra en cuanto haya saldo y genera intereses de demora.`]);
+  if (forma === 'fija' && pagoMinimo > Math.max(num('fija'), 25)) av.push(['', `<b>Ojo:</b> la cuota fija es ${eur(Math.max(num('fija'), 25))}, pero el pago mínimo es ${eur(pagoMinimo)}. Este mes se cobra el pago mínimo.`]);
+  if (efectivo > 0) av.push(['', efectivo < 100 ? '<b>Efectivo al instante:</b> el importe mínimo es 100 €.' : `<b>Efectivo al instante:</b> en el extracto salen dos cargos: ${eur(efectivo)} y la comisión de ${eur(comEfectivo)}${comEfectivo === 0 ? ' (fraccionado, sin comisión del 3 %)' : ''}.`]);
+  if (num('postCierre') > 0) av.push(['verde', `Las compras hechas después del cierre (${eur(num('postCierre'))}) <b>no están en este extracto</b>: saldrán en el del mes siguiente.`]);
+  if (forma === 'mensual' && intereses === 0) av.push(['verde', 'Pago mensual: <b>sin intereses</b> (0 % TIN / 0 % TAE).']);
+  if (ingreso > 0) av.push(['', `<b>Ingreso en tarjeta de ${eur(ingreso)}</b>: rebaja la deuda y libera disponible. No amortiza Pago Fácil.`]);
+  $('avisos').innerHTML = av.map(([c, t]) => `<div class="aviso ${c}">${t}</div>`).join('');
+
+  // guion para el cliente
+  const nombreForma = { mensual:'pago mensual', porcentual:'pago aplazado por porcentaje', fija:'cuota fija' }[forma];
+  const g = [];
+  g.push(['Tranquilizar', `<q>No te preocupes, lo revisamos juntos paso a paso para que veas a qué corresponde.</q>`]);
+  g.push(['Comprobar', `Revisa la fecha de hoy, la forma de pago (<b>${nombreForma}</b>) y cuánto se le cobró. ${f ? `El extracto cerró el <b>${fmtF(f.cierre)}</b> y se carga el <b>${fmtF(f.cargo)}</b>.` : ''}`]);
+  g.push(['Explicar', `<q>Este es el importe mensual de tu tarjeta. Durante el mes has usado ${eur(compras + efectivo - devol)}${anterior - pagado > 0 ? ` y venías con ${eur(anterior - pagado)} pendientes del mes anterior` : ''}, así que al cierre debías ${eur(dispuesto)}.</q>`]);
+  if (forma === 'mensual') g.push(['Explicar', `<q>Como tienes el pago mensual, se cobra todo de una vez: ${eur(pago)}, sin intereses.</q>`]);
+  else if (forma === 'fija') g.push(['Explicar', pagoMinimo > Math.max(num('fija'), 25)
+      ? `<q>Tu cuota fija es de ${eur(Math.max(num('fija'), 25))}, pero este mes el mínimo obligatorio es ${eur(pagoMinimo)} porque incluye ${[intereses ? 'intereses' : '', comisiones ? 'comisiones' : '', excedido ? 'el importe que superó el límite' : '', impagado ? 'lo que quedó sin pagar' : ''].filter(Boolean).join(', ') || 'el 3 % de lo dispuesto'}. Por eso se cobran ${eur(pago)}.</q>`
+      : `<q>Tienes una cuota fija de ${eur(Math.max(num('fija'), 25))}, que incluye los intereses del mes (${eur(intereses)}). El resto, ${eur(pendiente)}, lo sigues pagando en los próximos meses.</q>`]);
+  else g.push(['Explicar', `<q>Con tu forma de pago se cobra el ${Math.max(num('pct'), pctMin)} % de lo que debes más los intereses (${eur(intereses)})${comisiones ? ' y las comisiones (' + eur(comisiones) + ')' : ''}: en total ${eur(pago)}. Quedan ${eur(pendiente)} para los próximos meses.</q>`]);
+  if (excedido > 0) g.push(['Explicar', `<q>Este mes superaste el límite de la tarjeta en ${eur(excedido)}. Ese importe no se puede aplazar y por eso va entero en el cobro${comExc ? `, junto con una comisión de ${eur(comExc)}` : ''}.</q>`]);
+  if (impago) g.push(['Explicar', `<q>El mes pasado quedaron ${eur(impagado)} sin pagar a tiempo. Por eso aparece una comisión de ${eur(grpd)} y ese importe se suma a este cobro.</q>`]);
+  if (efectivo > 0) g.push(['Explicar', `<q>Verás dos movimientos por el efectivo al instante: los ${eur(efectivo)} que pasaste a tu cuenta${comEfectivo ? ` y la comisión de ${eur(comEfectivo)}` : ''}.</q>`]);
+  if (num('postCierre') > 0) g.push(['Anticiparse', `<q>Las compras que hiciste después del ${f ? fmtF(f.cierre) : 'cierre'} no están en este importe; te aparecerán en el próximo.</q>`]);
+  if (forma !== 'mensual') g.push(['Ofrecer opciones', `<q>Si quieres, puedes cambiar la forma de pago o hacer un ingreso en la tarjeta desde la App, en Tarjetas.</q> Explica las opciones y deja que el cliente decida.`]);
+  g.push(['Cerrar', `<q>Entonces, el cargo de ${eur(pago)} corresponde al importe mensual de tu tarjeta${f ? ` y se cobra el ${fmtF(f.cargo)}` : ''}. ¿Te queda alguna duda?</q>`]);
+  $('guion').innerHTML = g.map(([fase, t]) => `<li><b class="fase">${fase}</b>${t}</li>`).join('');
+}
+
+/* ---------- modo práctica ---------- */
+$('modoPractica').onchange = () => {
+  const on = $('modoPractica').checked;
+  $('resultados').classList.toggle('tapado', on);
+  $('revelar').classList.toggle('oculto', !on);
+  calcular();
+};
+$('irResultado').onclick = () => $('resultados').parentElement.scrollIntoView({ behavior:'smooth' });
+$('revelar').onclick = () => { $('resultados').classList.remove('tapado'); $('revelar').classList.add('oculto'); $('modoPractica').checked = false; calcular(); };
+
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calcular));
+document.querySelectorAll('select,input[type=checkbox]').forEach(el => el.addEventListener('change', calcular));
+const hoy = new Date(); $('mes').value = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+cargarCaso(CASOS[0]);
+</script>
+</body>
+</html>
