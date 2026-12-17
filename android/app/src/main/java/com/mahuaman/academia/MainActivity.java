@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Message;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -30,6 +31,8 @@ public class MainActivity extends Activity {
     private View pantallaCompleta;
     private WebChromeClient.CustomViewCallback salirPantallaCompleta;
     private WebChromeClient cromo;
+    private ValueCallback<Uri[]> archivosElegidos;
+    private static final int ELEGIR_ARCHIVO = 41;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -51,7 +54,7 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(true);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
+        s.setAllowContentAccess(true);   // para leer los archivos que se eligen al subir
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -84,6 +87,22 @@ public class MainActivity extends Activity {
                 return true;
             }
 
+            // Subir archivos desde el panel: abre el selector de archivos del móvil
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (archivosElegidos != null) archivosElegidos.onReceiveValue(null);
+                archivosElegidos = callback;
+                try {
+                    Intent elegir = params.createIntent();
+                    elegir.addCategory(Intent.CATEGORY_OPENABLE);
+                    startActivityForResult(Intent.createChooser(elegir, "Elegir archivo"), ELEGIR_ARCHIVO);
+                } catch (Exception e) {
+                    archivosElegidos = null;
+                    return false;
+                }
+                return true;
+            }
+
             // Videos a pantalla completa
             @Override
             public void onShowCustomView(View vista, CustomViewCallback cb) {
@@ -105,6 +124,16 @@ public class MainActivity extends Activity {
 
         if (estado != null) web.restoreState(estado);
         else web.loadUrl(URL_APP);
+    }
+
+    @Override
+    protected void onActivityResult(int peticion, int resultado, Intent datos) {
+        if (peticion == ELEGIR_ARCHIVO) {
+            if (archivosElegidos != null) archivosElegidos.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultado, datos));
+            archivosElegidos = null;
+            return;
+        }
+        super.onActivityResult(peticion, resultado, datos);
     }
 
     private void abrirFuera(Uri u) {
