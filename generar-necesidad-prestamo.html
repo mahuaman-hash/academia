@@ -99,14 +99,14 @@ footer{text-align:center;color:var(--suave);font-size:13px;margin-top:20px}
     <div class="mal"><b>❌ Así no</b><span class="frase">«Le llamo porque tiene un préstamo preconcedido en su cuenta. ¿Le interesa?»</span><p style="margin:8px 0 0;font-size:14px">Suena a venta. El cliente responde «no, gracias» en 3 segundos.</p></div>
     <div class="bien"><b>✅ Así sí</b><span class="frase">«Oye, ¿y qué planes tienes para este fin de año? ¿Algún viaje con la familia?»</span><p style="margin:8px 0 0;font-size:14px">Abre una conversación. El cliente te cuenta qué quiere y tú le ayudas a conseguirlo.</p></div>
   </div>
-  <div class="idea">💡 Primero descubre el sueño o el plan. Después presenta el préstamo como la forma de hacerlo realidad.</div>
+  <div class="idea">💡 Primero resuelve la consulta del cliente. Luego descubre su sueño o su plan. Después presenta el préstamo como la forma de hacerlo realidad.</div>
 </section>
 
 <section id="pasos">
   <h2><span class="n">2</span>El método en 5 pasos</h2>
   <p class="sub">Síguelos en orden. Con la práctica salen solos.</p>
   <ol class="pasos">
-    <li><b class="t">Conecta</b>Saluda con energía, usa su nombre y crea un clima cercano antes de hablar de productos.<span class="ej">«¡Hola, Laura! ¿Qué tal va todo? Te llamo para comentarte algo que creo que te puede venir muy bien.»</span></li>
+    <li><b class="t">Resuelve primero y haz el puente</b>El cliente llama para que le ayudes con su consulta: eso va siempre primero. Cuando esté resuelta, confírmalo con él y, solo entonces, abre la conversación comercial con naturalidad.<span class="ej">«Perfecto, Laura. Entonces tu consulta ya quedó clara y resuelta, ¿verdad? Antes de despedirnos, ¿me permites una pregunta rápida?»</span></li>
     <li><b class="t">Pregunta abierta</b>Haz preguntas que no se responden con «sí» o «no». Busca planes, ilusiones o preocupaciones.<span class="ej">«Si mañana tuvieras 50.000 € disponibles en tu cuenta, ¿qué harías primero?»</span></li>
     <li><b class="t">Escucha y repite</b>Deja hablar al cliente. Repite con tus palabras lo que te dijo: así se siente escuchado.<span class="ej">«O sea, que te encantaría llevar a tus hijos a la nieve en Navidad, pero lo ves complicado este año, ¿verdad?»</span></li>
     <li><b class="t">Conecta su plan con la solución</b>Ahora sí: presenta el préstamo como la herramienta para su plan, con una cuota cómoda.<span class="ej">«Pues mira, justo tienes un préstamo preconcedido. Podrías hacer ese viaje ahora y pagarlo poco a poco, con una cuota que encaje en tu mes.»</span></li>
@@ -142,11 +142,15 @@ footer{text-align:center;color:var(--suave);font-size:13px;margin-top:20px}
 
 <section id="casos">
   <h2><span class="n">4</span>Casos prácticos</h2>
-  <p class="sub">Toca cada caso para ver la conversación completa.</p>
+  <p class="sub">Toca cada caso para ver la conversación. Todos empiezan después de haber resuelto la consulta del cliente (mira el primer caso como ejemplo del puente).</p>
 
   <details class="caso"><summary><span class="ico">✈️</span><span class="tx">Viaje en familia por fin de año<small>Cliente con hijos, se acercan las fiestas</small></span></summary><div class="chat">
+    <span class="fase">Resuelve y haz el puente</span>
+    <div class="msg ag"><i>Agente</i>Perfecto, entonces tu consulta ya quedó resuelta. ¿Hay algo más en lo que te pueda ayudar?</div>
+    <div class="msg cl"><i>Cliente</i>No, eso era todo, gracias.</div>
+    <div class="msg ag"><i>Agente</i>A ti. Antes de despedirnos, una pregunta rápida…</div>
     <span class="fase">Pregunta</span>
-    <div class="msg ag"><i>Agente</i>¿Y qué planes tenéis para este fin de año? ¿Algún viaje en familia?</div>
+    <div class="msg ag"><i>Agente</i>¿Qué planes tenéis para este fin de año? ¿Algún viaje en familia?</div>
     <div class="msg cl"><i>Cliente</i>Ojalá… a los niños les haría muchísima ilusión ir a la nieve, pero este año está difícil.</div>
     <span class="fase">Escucha y repite</span>
     <div class="msg ag"><i>Agente</i>Te entiendo. O sea, que el plan os encantaría, pero ahora mismo no queréis sacar todo ese dinero de golpe, ¿verdad?</div>
@@ -273,7 +277,7 @@ footer{text-align:center;color:var(--suave);font-size:13px;margin-top:20px}
 <section>
   <h2>📌 Chuleta para tu puesto</h2>
   <div class="chuleta">
-    <div><b>🤝</b><span>Conecta</span><small>Nombre, saludo cercano</small></div>
+    <div><b>🤝</b><span>Resuelve</span><small>Su consulta primero + puente</small></div>
     <div><b>❓</b><span>Pregunta</span><small>«¿Qué harías si…?»</small></div>
     <div><b>👂</b><span>Escucha</span><small>Repite su plan</small></div>
     <div><b>🔗</b><span>Conecta</span><small>Su plan + préstamo</small></div>
@@ -286,6 +290,8 @@ footer{text-align:center;color:var(--suave);font-size:13px;margin-top:20px}
 
 <script>
 const Q = [
+  { p:'Un cliente llama para consultar un movimiento de su cuenta. ¿Cuándo le haces la pregunta abierta?', o:['Nada más empezar la llamada','Después de resolver su consulta y confirmar que quedó clara','Mientras le explicas el movimiento'], c:1,
+    f:'El cliente llama para que le ayudes: primero resuelves su consulta. Cuando la confirma («Perfecto, entonces tu consulta quedó clara»), haces el puente y la pregunta abierta.' },
   { p:'¿Cuál de estas frases genera más necesidad?', o:['«Tiene un préstamo preconcedido, ¿le interesa?»','«¿Qué planes tienes para este fin de año?»','«Le llamo para ofrecerle un producto.»'], c:1,
     f:'Una pregunta abierta sobre sus planes abre la conversación. Las otras suenan a venta directa.' },
   { p:'El cliente dice: «Me encantaría cambiar la cocina, pero ahora no puedo». ¿Qué haces primero?', o:['Le digo la cuota enseguida','Repito su plan para que se sienta escuchado','Le cuento todos los productos del banco'], c:1,
