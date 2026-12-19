@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Refuerzo de ofrecimiento comercial · Generar la necesidad</title>
+<style>
+:root{--rojo:#EC0000;--rojo2:#B30000;--rosa:#FFF1F1;--fondo:#F4F1F2;--texto:#2B2B2B;--suave:#6B6B6B;--linea:#EADFDF;--ok:#0E7A3E;--okf:#E7F6ED;--aviso:#F2A900}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px;line-height:1.55}
+header{background:linear-gradient(135deg,#EC0000,#B30000);color:#fff;padding:26px 18px 30px}
+.cab{max-width:880px;margin:0 auto}
+.eti{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+header h1{margin:10px 0 6px;font-size:28px;line-height:1.15}
+header p{margin:0;opacity:.92;font-size:16px;max-width:640px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linea);overflow-x:auto;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+nav .in{max-width:880px;margin:0 auto;display:flex;gap:4px;padding:8px 10px}
+nav a{color:var(--rojo2);text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px}
+nav a:hover{background:var(--rosa)}
+main{max-width:880px;margin:0 auto;padding:18px 14px 50px}
+section{background:#fff;border-radius:20px;padding:22px 20px;margin-top:16px;box-shadow:0 4px 14px rgba(120,0,0,.05)}
+h2{margin:0 0 4px;font-size:22px;color:var(--rojo2);display:flex;gap:10px;align-items:center}
+h2 .n{width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.sub{color:var(--suave);margin:0 0 14px}
+h3{margin:18px 0 8px;font-size:17px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.dos{grid-template-columns:1fr}}
+.mal,.bien{border-radius:16px;padding:14px 16px}
+.mal{background:#FFF3F3;border:1px solid #F7CACA}
+.bien{background:var(--okf);border:1px solid #BFE5CD}
+.mal b,.bien b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.mal b{color:var(--rojo2)}.bien b{color:var(--ok)}
+.frase{font-size:17px;font-weight:600;font-style:italic}
+.idea{background:var(--rosa);border-left:6px solid var(--rojo);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:700;margin:16px 0 0}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.pasos li{position:relative;padding:14px 14px 14px 62px;border:1px solid var(--linea);border-radius:16px;margin-top:10px}
+.pasos li:before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800}
+.pasos b.t{display:block;font-size:17px}
+.pasos .ej{display:block;margin-top:6px;color:#444;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--rosa);color:var(--rojo2);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px}
+.grupo{margin-top:14px}
+.grupo h3{margin:0 0 8px;font-size:15px;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+details.caso{border:1px solid var(--linea);border-radius:16px;margin-top:10px;overflow:hidden}
+details.caso summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px}
+details.caso summary::-webkit-details-marker{display:none}
+details.caso summary .ico{font-size:28px;flex:none}
+details.caso summary .tx small{display:block;font-weight:500;color:var(--suave);font-size:14px}
+details.caso summary:after{content:'＋';margin-left:auto;color:var(--rojo);font-size:22px}
+details.caso[open] summary:after{content:'－'}
+details.caso[open] summary{background:var(--rosa)}
+.chat{padding:6px 14px 16px}
+.msg{max-width:88%;border-radius:16px;padding:10px 14px;margin-top:10px;font-size:15.5px}
+.msg i{display:block;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;opacity:.75}
+.ag{background:#FFF1F1;border:1px solid #F7D2D2;border-bottom-left-radius:4px}
+.cl{background:#F2F4F7;border:1px solid #E2E6EC;margin-left:auto;border-bottom-right-radius:4px}
+.fase{display:inline-block;margin:14px 0 0;font-size:12px;font-weight:800;color:var(--rojo2);background:#fff;border:1px solid var(--linea);border-radius:99px;padding:3px 10px}
+.tip{margin-top:12px;background:#FFF8E1;border-left:5px solid var(--aviso);border-radius:12px;padding:10px 12px;font-size:15px}
+.obj{border:1px solid var(--linea);border-radius:16px;padding:14px 16px;margin-top:10px}
+.obj .q{font-weight:800}
+.obj .r{margin-top:6px;font-style:italic}
+.nunca li{margin-top:8px}
+.nunca li::marker{content:'⛔  '}
+.siempre li::marker{content:'✅  '}
+.quiz .preg{border:1px solid var(--linea);border-radius:16px;padding:14px 16px;margin-top:12px}
+.quiz .preg p{margin:0 0 8px;font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.quiz button:hover{border-color:var(--rojo)}
+.quiz button.si{background:var(--okf);border-color:var(--ok)}
+.quiz button.no{background:#FFF3F3;border-color:var(--rojo)}
+.quiz .fb{margin-top:8px;font-size:15px;display:none}
+.puntos{margin-top:14px;font-weight:800;color:var(--rojo2)}
+.chuleta{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+@media (max-width:640px){.chuleta{grid-template-columns:1fr}}
+.chuleta div{background:var(--rosa);border-radius:14px;padding:12px;text-align:center}
+.chuleta div b{display:block;font-size:24px}
+.chuleta div span{font-weight:800;color:var(--rojo2)}
+.chuleta div small{display:block;color:#555;margin-top:4px;font-size:13px}
+footer{text-align:center;color:var(--suave);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<header><div class="cab">
+  <span class="eti">Atención al cliente · Refuerzo de ofrecimiento comercial</span>
+  <h1>Cómo generar la necesidad antes de ofrecer un préstamo</h1>
+  <p>Guía práctica para agentes nuevos: preguntas, ejemplos de conversación y qué decir cuando el cliente duda.</p>
+</div></header>
+
+<nav><div class="in">
+  <a href="#idea">1. La idea</a><a href="#pasos">2. Los 5 pasos</a><a href="#preguntas">3. Preguntas</a><a href="#casos">4. Casos</a><a href="#objeciones">5. Objeciones</a><a href="#nunca">6. Lo que nunca</a><a href="#practica">7. Practica</a>
+</div></nav>
+
+<main>
+<section id="idea">
+  <h2><span class="n">1</span>La idea en 1 minuto</h2>
+  <p class="sub">El cliente no quiere «un préstamo». Quiere lo que puede conseguir con él: un viaje, una reforma, un coche, tranquilidad.</p>
+  <div class="dos">
+    <div class="mal"><b>❌ Así no</b><span class="frase">«Le llamo porque tiene un préstamo preconcedido en su cuenta. ¿Le interesa?»</span><p style="margin:8px 0 0;font-size:14px">Suena a venta. El cliente responde «no, gracias» en 3 segundos.</p></div>
+    <div class="bien"><b>✅ Así sí</b><span class="frase">«Oye, ¿y qué planes tienes para este fin de año? ¿Algún viaje con la familia?»</span><p style="margin:8px 0 0;font-size:14px">Abre una conversación. El cliente te cuenta qué quiere y tú le ayudas a conseguirlo.</p></div>
+  </div>
+  <div class="idea">💡 Primero descubre el sueño o el plan. Después presenta el préstamo como la forma de hacerlo realidad.</div>
+</section>
+
+<section id="pasos">
+  <h2><span class="n">2</span>El método en 5 pasos</h2>
+  <p class="sub">Síguelos en orden. Con la práctica salen solos.</p>
+  <ol class="pasos">
+    <li><b class="t">Conecta</b>Saluda con energía, usa su nombre y crea un clima cercano antes de hablar de productos.<span class="ej">«¡Hola, Laura! ¿Qué tal va todo? Te llamo para comentarte algo que creo que te puede venir muy bien.»</span></li>
+    <li><b class="t">Pregunta abierta</b>Haz preguntas que no se responden con «sí» o «no». Busca planes, ilusiones o preocupaciones.<span class="ej">«Si mañana tuvieras 50.000 € disponibles en tu cuenta, ¿qué harías primero?»</span></li>
+    <li><b class="t">Escucha y repite</b>Deja hablar al cliente. Repite con tus palabras lo que te dijo: así se siente escuchado.<span class="ej">«O sea, que te encantaría llevar a tus hijos a la nieve en Navidad, pero lo ves complicado este año, ¿verdad?»</span></li>
+    <li><b class="t">Conecta su plan con la solución</b>Ahora sí: presenta el préstamo como la herramienta para su plan, con una cuota cómoda.<span class="ej">«Pues mira, justo tienes un préstamo preconcedido. Podrías hacer ese viaje ahora y pagarlo poco a poco, con una cuota que encaje en tu mes.»</span></li>
+    <li><b class="t">Confirma y cierra con transparencia</b>Resume, informa de las condiciones (importe, plazo, cuota, TIN y TAE) y propón el siguiente paso.<span class="ej">«¿Te parece si vemos el importe y el plazo que mejor te encajan? Te cuento la cuota exacta y todas las condiciones antes de que decidas.»</span></li>
+  </ol>
+</section>
+
+<section id="preguntas">
+  <h2><span class="n">3</span>Preguntas que generan necesidad</h2>
+  <p class="sub">Elige 1 o 2 según el cliente. No hagas un interrogatorio: conversa.</p>
+  <div class="grupo"><h3>✨ Imaginar</h3><div class="chips">
+    <span class="chip">«¿Qué harías si mañana tuvieras 50.000 € en tu cuenta?»</span>
+    <span class="chip">«Si pudieras darte un capricho este año, ¿cuál sería?»</span>
+    <span class="chip">«¿Hay algo que llevas tiempo queriendo hacer y vas aplazando?»</span>
+  </div></div>
+  <div class="grupo"><h3>📅 Planes y fechas</h3><div class="chips">
+    <span class="chip">«¿Qué planes tienes para este fin de año?»</span>
+    <span class="chip">«¿Ya tienes pensadas las vacaciones de verano?»</span>
+    <span class="chip">«¿Este año toca viaje en familia?»</span>
+  </div></div>
+  <div class="grupo"><h3>🏠 Hogar y día a día</h3><div class="chips">
+    <span class="chip">«¿Hay algo en casa que te gustaría cambiar o renovar?»</span>
+    <span class="chip">«¿Qué tal va el coche? ¿Te está dando guerra?»</span>
+    <span class="chip">«¿Tienes algún gasto grande a la vista en los próximos meses?»</span>
+  </div></div>
+  <div class="grupo"><h3>👨‍👩‍👧 Familia y futuro</h3><div class="chips">
+    <span class="chip">«¿Tus hijos empiezan algún curso o estudios nuevos?»</span>
+    <span class="chip">«¿Tienes alguna celebración importante pronto?»</span>
+    <span class="chip">«¿Cómo te gustaría estar dentro de un año?»</span>
+  </div></div>
+  <div class="tip">🎯 <b>Truco:</b> cuando el cliente responda, pregunta «¿y qué te frena para hacerlo?». Muchas veces la respuesta es el dinero… y ahí tu préstamo encaja de forma natural.</div>
+</section>
+
+<section id="casos">
+  <h2><span class="n">4</span>Casos prácticos</h2>
+  <p class="sub">Toca cada caso para ver la conversación completa.</p>
+
+  <details class="caso"><summary><span class="ico">✈️</span><span class="tx">Viaje en familia por fin de año<small>Cliente con hijos, se acercan las fiestas</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Y qué planes tenéis para este fin de año? ¿Algún viaje en familia?</div>
+    <div class="msg cl"><i>Cliente</i>Ojalá… a los niños les haría muchísima ilusión ir a la nieve, pero este año está difícil.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>Te entiendo. O sea, que el plan os encantaría, pero ahora mismo no queréis sacar todo ese dinero de golpe, ¿verdad?</div>
+    <div class="msg cl"><i>Cliente</i>Exacto.</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Pues mira, justo tienes un préstamo preconcedido. Podrías hacer el viaje ahora y pagarlo poco a poco con una cuota cómoda. ¿Cuánto calculas que costaría? Te digo la cuota exacta y todas las condiciones, y tú decides.</div>
+    <div class="tip">💡 Habla de la experiencia («los niños en la nieve»), no del producto.</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">💶</span><span class="tx">«¿Qué harías con 50.000 €?»<small>Cliente que no sabe qué quiere</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>Te hago una pregunta curiosa: si mañana te pusiera 50.000 € en la cuenta, ¿qué es lo primero que harías?</div>
+    <div class="msg cl"><i>Cliente</i>(Se ríe) Pues cambiaría la cocina, que se está cayendo a trozos, y me iría de vacaciones.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>¡Me lo apunto! La cocina y unas vacaciones. ¿La cocina es algo que te preocupa ya o puede esperar?</div>
+    <div class="msg cl"><i>Cliente</i>La verdad es que ya hace falta.</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Pues tienes un importe preconcedido con el que podrías empezar la reforma sin tocar tus ahorros. ¿Cuánto te han presupuestado? Así vemos el plazo y la cuota que mejor te encajan.</div>
+    <div class="tip">⚠️ La cifra es solo para despertar la imaginación. Nunca digas que le «regalas» o «ingresas» dinero: deja claro que es un préstamo con sus condiciones.</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">🏠</span><span class="tx">Reforma o muebles nuevos<small>Cliente que acaba de mudarse o lleva años en su casa</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Hay algo en casa que te gustaría cambiar? A veces son esas cosas que vamos dejando para «más adelante».</div>
+    <div class="msg cl"><i>Cliente</i>Pues sí, el baño está muy viejo y el sofá ya no da más.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>Claro, y es donde pasas el día a día. ¿Te imaginas llegar a casa y tenerlo todo renovado?</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Con tu préstamo preconcedido podrías hacerlo ahora y repartir el pago en cuotas. ¿Te paso las condiciones y la cuota para el importe que necesitas?</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">🚗</span><span class="tx">Coche que da problemas<small>Cliente que menciona averías o desplazamientos</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Y qué tal va el coche? ¿Te está dando guerra?</div>
+    <div class="msg cl"><i>Cliente</i>Calla, que este mes ya ha pasado dos veces por el taller.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>Vaya, entre reparaciones y el miedo a que te deje tirado… ¿has pensado en cambiarlo?</div>
+    <div class="msg cl"><i>Cliente</i>Sí, pero ahora no me viene bien pagar uno de golpe.</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Lo entiendo. Con tu préstamo preconcedido podrías cambiarlo ya y pagarlo en cuotas, en lugar de seguir gastando en el taller. ¿Vemos el importe y el plazo?</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">🎓</span><span class="tx">Estudios de los hijos o propios<small>Inicio de curso, máster, carné de conducir, idiomas</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Tus hijos empiezan algo nuevo este curso? Universidad, un máster, el carné…</div>
+    <div class="msg cl"><i>Cliente</i>Mi hija quiere hacer un máster en septiembre y no es barato.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>¡Qué buena noticia! Es una inversión en su futuro. Lo que os preocupa es pagarlo todo de una vez, ¿no?</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Con un préstamo podrías pagar la matrícula ahora y repartirlo durante el curso. ¿Te calculo la cuota para el importe del máster?</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">💍</span><span class="tx">Boda, comunión o celebración<small>Cliente que menciona un evento familiar</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Tenéis alguna celebración importante en los próximos meses?</div>
+    <div class="msg cl"><i>Cliente</i>Sí, nos casamos en primavera y estamos con mil gastos.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>¡Enhorabuena! Es un día único y queréis que salga perfecto, sin agobios con los pagos.</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Con tu préstamo preconcedido podríais cubrir esos gastos ahora y pagar en cuotas cómodas después. ¿Os paso las condiciones para verlo juntos?</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">🧩</span><span class="tx">Ordenar varias cuotas en una<small>Cliente con varios pagos pequeños (siempre con responsabilidad)</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Cómo llevas los pagos del mes? A veces tener varias cuotas pequeñas en sitios distintos es un lío.</div>
+    <div class="msg cl"><i>Cliente</i>Pues sí, tengo el móvil financiado, un electrodoméstico… no sé ni cuánto pago.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>O sea, que te gustaría tenerlo todo más ordenado y controlado.</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Podemos ver si te conviene reunirlo en una sola cuota. Te enseño la comparación con lo que pagas ahora, coste total incluido, y decides con calma.</div>
+    <div class="tip">⚠️ Si notas que el cliente tiene dificultades para pagar o está muy endeudado, no insistas en el préstamo: deriva según el procedimiento.</div>
+  </div></details>
+
+  <details class="caso"><summary><span class="ico">🛟</span><span class="tx">Tener un colchón para imprevistos<small>Cliente prudente que no quiere gastar ahorros</small></span></summary><div class="chat">
+    <span class="fase">Pregunta</span>
+    <div class="msg ag"><i>Agente</i>¿Tienes algún gasto grande a la vista? Algo que tengas que pagar sí o sí este año.</div>
+    <div class="msg cl"><i>Cliente</i>Tengo que cambiar la caldera, pero no quiero quedarme sin ahorros por si pasa algo.</div>
+    <span class="fase">Escucha y repite</span>
+    <div class="msg ag"><i>Agente</i>Muy sensato. Quieres solucionar lo de la caldera sin quedarte sin tu colchón, ¿verdad?</div>
+    <span class="fase">Conecta y cierra</span>
+    <div class="msg ag"><i>Agente</i>Justo para eso sirve el préstamo: pagas la caldera ahora y mantienes tus ahorros intactos. ¿Te calculo la cuota?</div>
+  </div></details>
+</section>
+
+<section id="objeciones">
+  <h2><span class="n">5</span>Si el cliente duda</h2>
+  <p class="sub">Una objeción no es un «no». Es una pregunta disfrazada. Responde con empatía, nunca con presión.</p>
+  <div class="obj"><div class="q">«Ahora mismo no lo necesito.»</div><div class="r">«Perfecto, me alegro. Lo bueno es que lo tienes preconcedido: si en algún momento surge un plan o un imprevisto, ya sabes que está ahí. ¿Hay algo que tengas pensado para los próximos meses?»</div></div>
+  <div class="obj"><div class="q">«No quiero endeudarme.»</div><div class="r">«Te entiendo y me parece muy responsable. Por eso te cuento la cuota exacta y el coste total antes de nada; si no encaja en tu mes, no tiene sentido. Tú decides.»</div></div>
+  <div class="obj"><div class="q">«Los intereses serán altos.»</div><div class="r">«Te doy los datos claros: TIN, TAE, cuota y coste total para el importe que quieras. Así lo comparas con calma y decides con toda la información.»</div></div>
+  <div class="obj"><div class="q">«Lo tengo que hablar con mi pareja.»</div><div class="r">«¡Claro! Es una decisión de los dos. ¿Te parece si te dejo los datos del importe y la cuota, y lo vemos juntos en otro momento que os venga bien?»</div></div>
+  <div class="obj"><div class="q">«No me fío de hacer esto por teléfono.»</div><div class="r">«Haces bien en ser prudente. Puedes revisarlo todo con calma en la App o en la Banca Online antes de firmar. Yo te explico los pasos.»</div></div>
+</section>
+
+<section id="nunca">
+  <h2><span class="n">6</span>Lo que nunca debes hacer</h2>
+  <p class="sub">Generar la necesidad es ayudar al cliente, no presionarle. Vender de forma responsable también es parte de tu trabajo.</p>
+  <div class="dos">
+    <div><h3>⛔ Nunca</h3><ul class="nunca">
+      <li>Presionar o insistir después de un «no» claro.</li>
+      <li>Decir que el dinero se «regala» o se «ingresa» sin explicar que es un préstamo.</li>
+      <li>Prometer que se aprobará seguro.</li>
+      <li>Ocultar o maquillar el coste (TIN, TAE, comisiones, coste total).</li>
+      <li>Inventar cuotas o cifras «a ojo».</li>
+      <li>Ofrecerlo a un cliente que muestra dificultades para pagar.</li>
+    </ul></div>
+    <div><h3>✅ Siempre</h3><ul class="siempre">
+      <li>Escuchar más de lo que hablas.</li>
+      <li>Informar de importe, plazo, cuota, TIN, TAE y coste total.</li>
+      <li>Recordar que la operación está sujeta a las condiciones y a la aprobación del banco.</li>
+      <li>Dejar que el cliente decida con calma.</li>
+      <li>Seguir el procedimiento y el guion de tu formación.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="practica" class="quiz">
+  <h2><span class="n">7</span>Practica</h2>
+  <p class="sub">Elige la mejor respuesta. Verás al momento si es correcta.</p>
+  <div id="quiz"></div>
+  <div class="puntos" id="puntos"></div>
+</section>
+
+<section>
+  <h2>📌 Chuleta para tu puesto</h2>
+  <div class="chuleta">
+    <div><b>🤝</b><span>Conecta</span><small>Nombre, saludo cercano</small></div>
+    <div><b>❓</b><span>Pregunta</span><small>«¿Qué harías si…?»</small></div>
+    <div><b>👂</b><span>Escucha</span><small>Repite su plan</small></div>
+    <div><b>🔗</b><span>Conecta</span><small>Su plan + préstamo</small></div>
+    <div><b>✅</b><span>Cierra</span><small>Condiciones claras</small></div>
+  </div>
+</section>
+
+<footer>Material de formación interna · Refuerzo de ofrecimiento comercial. Las conversaciones son ejemplos orientativos: sigue siempre el procedimiento, el guion y las condiciones vigentes de cada producto.</footer>
+</main>
+
+<script>
+const Q = [
+  { p:'¿Cuál de estas frases genera más necesidad?', o:['«Tiene un préstamo preconcedido, ¿le interesa?»','«¿Qué planes tienes para este fin de año?»','«Le llamo para ofrecerle un producto.»'], c:1,
+    f:'Una pregunta abierta sobre sus planes abre la conversación. Las otras suenan a venta directa.' },
+  { p:'El cliente dice: «Me encantaría cambiar la cocina, pero ahora no puedo». ¿Qué haces primero?', o:['Le digo la cuota enseguida','Repito su plan para que se sienta escuchado','Le cuento todos los productos del banco'], c:1,
+    f:'Primero «escucha y repite»: «O sea, que te gustaría renovar la cocina pero sin pagarlo todo de golpe, ¿verdad?». Después conectas con la solución.' },
+  { p:'El cliente dice «no quiero endeudarme». ¿Cuál es la mejor respuesta?', o:['«Es un chollo, no lo piense tanto»','«Lo entiendo. Te doy la cuota y el coste total y tú decides»','«Mucha gente lo tiene, no pasa nada»'], c:1,
+    f:'Empatía y transparencia. Nunca presiones ni le quites importancia a su preocupación.' },
+  { p:'Al usar «¿Qué harías con 50.000 €?», ¿qué debes dejar claro después?', o:['Que el dinero es un regalo del banco','Que es un préstamo, con sus condiciones y sujeto a aprobación','Nada, mejor no dar detalles'], c:1,
+    f:'La cifra sirve para imaginar. Después explicas con claridad que es un préstamo y sus condiciones.' }
+];
+let bien = 0, hechas = 0;
+document.getElementById('quiz').innerHTML = Q.map((q, i) => `<div class="preg"><p>${i + 1}. ${q.p}</p>${q.o.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('');
+document.getElementById('quiz').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const i = +b.dataset.q, j = +b.dataset.o, q = Q[i], caja = b.parentNode;
+  if (caja.dataset.hecha) return; caja.dataset.hecha = '1'; hechas++;
+  caja.querySelectorAll('button').forEach((x, k) => { if (k === q.c) x.classList.add('si'); else if (k === j) x.classList.add('no'); });
+  if (j === q.c) bien++;
+  const fb = document.getElementById('fb' + i); fb.style.display = 'block';
+  fb.innerHTML = (j === q.c ? '✅ <b>¡Correcto!</b> ' : '❌ <b>Casi.</b> ') + q.f;
+  if (hechas === Q.length) document.getElementById('puntos').textContent = `Resultado: ${bien} de ${Q.length}. ${bien === Q.length ? '¡Genial, ya dominas la técnica! 🎉' : 'Repasa los pasos y vuelve a intentarlo. ¡Tú puedes! 💪'}`;
+});
+</script>
+</body>
+</html>
