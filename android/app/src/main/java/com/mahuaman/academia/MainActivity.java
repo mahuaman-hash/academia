@@ -16,6 +16,24 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.os.CancellationSignal;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import org.json.JSONObject;
 
 /**
  * App de Android de la Academia Santander.
@@ -121,6 +139,7 @@ public class MainActivity extends Activity {
             }
         };
         web.setWebChromeClient(cromo);
+        web.addJavascriptInterface(new Huella(), "AcademiaHuella");
 
         if (estado != null) web.restoreState(estado);
         else web.loadUrl(URL_APP);
@@ -134,6 +153,106 @@ public class MainActivity extends Activity {
             return;
         }
         super.onActivityResult(peticion, resultado, datos);
+    }
+
+    /* ================= Acceso con huella o rostro =================
+     * La huella o la cara se comprueban en el propio móvil: la app nunca las ve ni las envía.
+     * Lo único que se guarda (cifrado con una clave del móvil) es el DNI del agente; al entrar con huella
+     * la app lo pasa al portal, que lo valida igual que siempre contra la base de datos de agentes. */
+    private static final String ALIAS = "academia_huella";
+    private boolean huellaEnCurso = false;
+
+    private interface Hecho { void listo(boolean ok, String error); }
+
+    private class Huella {
+        @JavascriptInterface public boolean disponible() { return huellaDisponible(); }
+        @JavascriptInterface public boolean guardado() { return prefs().contains("dato"); }
+        @JavascriptInterface public void quitar() { prefs().edit().remove("dato").apply(); }
+        @JavascriptInterface public void activar(final String dni) {
+            runOnUiThread(() -> pedirHuella("Activar acceso con huella o rostro", (ok, error) -> {
+                if (!ok) { responder("activar", false, null, error); return; }
+                try { prefs().edit().putString("dato", cifrar(dni)).apply(); responder("activar", true, null, null); }
+                catch (Exception e) { responder("activar", false, null, "No se pudo activar en este móvil."); }
+            }));
+        }
+        @JavascriptInterface public void entrar() {
+            runOnUiThread(() -> {
+                final String dato = prefs().getString("dato", null);
+                if (dato == null) { responder("entrar", false, null, "No hay ninguna huella activada en este móvil."); return; }
+                pedirHuella("Entrar a la Academia", (ok, error) -> {
+                    if (!ok) { responder("entrar", false, null, error); return; }
+                    try { responder("entrar", true, descifrar(dato), null); }
+                    catch (Exception e) { prefs().edit().remove("dato").apply(); responder("entrar", false, null, "Vuelve a ingresar con tu DNI y activa de nuevo la huella."); }
+                });
+            });
+        }
+    }
+
+    private SharedPreferences prefs() { return getSharedPreferences("huella", Context.MODE_PRIVATE); }
+
+    private boolean huellaDisponible() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            BiometricManager bm = getSystemService(BiometricManager.class);
+            return bm != null && bm.canAuthenticate() == BiometricManager.BIOMETRIC_SUCCESS;
+        }
+        if (Build.VERSION.SDK_INT >= 28) return getPackageManager().hasSystemFeature(PackageManager.FEATURE_FINGERPRINT);
+        return false;
+    }
+
+    private void pedirHuella(String titulo, final Hecho hecho) {
+        if (Build.VERSION.SDK_INT < 28) { hecho.listo(false, "Este móvil no permite el acceso con huella."); return; }
+        if (huellaEnCurso) return;
+        huellaEnCurso = true;
+        final boolean[] dado = { false };
+        final Hecho h0 = hecho;
+        final Hecho hecho1 = (ok, error) -> { if (dado[0]) return; dado[0] = true; h0.listo(ok, error); };
+        BiometricPrompt p = new BiometricPrompt.Builder(this)
+            .setTitle(titulo)
+            .setSubtitle("Usa tu huella o tu rostro")
+            .setNegativeButton("Usar mi DNI", getMainExecutor(), (d, w) -> { huellaEnCurso = false; hecho1.listo(false, ""); })
+            .build();
+        p.authenticate(new CancellationSignal(), getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
+            @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) { huellaEnCurso = false; hecho1.listo(true, null); }
+            @Override public void onAuthenticationError(int codigo, CharSequence msg) {
+                huellaEnCurso = false;
+                boolean cancelado = codigo == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED || codigo == BiometricPrompt.BIOMETRIC_ERROR_CANCELED;
+                hecho1.listo(false, cancelado ? "" : String.valueOf(msg));
+            }
+        });
+    }
+
+    private SecretKey clave() throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore"); ks.load(null);
+        if (ks.containsAlias(ALIAS)) return ((KeyStore.SecretKeyEntry) ks.getEntry(ALIAS, null)).getSecretKey();
+        KeyGenerator g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+        g.init(new KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
+        return g.generateKey();
+    }
+    private String cifrar(String texto) throws Exception {
+        Cipher c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, clave());
+        return Base64.encodeToString(c.getIV(), Base64.NO_WRAP) + ":" + Base64.encodeToString(c.doFinal(texto.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
+    }
+    private String descifrar(String dato) throws Exception {
+        String[] p = dato.split(":");
+        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(Cipher.DECRYPT_MODE, clave(), new GCMParameterSpec(128, Base64.decode(p[0], Base64.NO_WRAP)));
+        return new String(c.doFinal(Base64.decode(p[1], Base64.NO_WRAP)), StandardCharsets.UTF_8);
+    }
+
+    // Respuesta a la página: solo a la app de la Academia (nunca a otra web)
+    private void responder(String op, boolean ok, String dni, String error) {
+        runOnUiThread(() -> {
+            try {
+                String url = web.getUrl();
+                if (url == null || !HOST_APP.equals(Uri.parse(url).getHost())) return;
+                JSONObject j = new JSONObject();
+                j.put("op", op); j.put("ok", ok);
+                if (dni != null) j.put("dni", dni);
+                if (error != null) j.put("error", error);
+                web.evaluateJavascript("window.__huella&&window.__huella(" + j.toString() + ")", null);
+            } catch (Exception e) { }
+        });
     }
 
     private void abrirFuera(Uri u) {
