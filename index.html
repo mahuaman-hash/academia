@@ -73,6 +73,26 @@
     if (!d.ok) throw new Error(d.error);
     return d.r;
   }
+  // Acceso con huella o rostro (solo en la app de Android). La huella se comprueba en el móvil;
+  // la app solo devuelve el DNI guardado, y el portal lo valida siempre contra la base de agentes.
+  const NATIVO = window.AcademiaHuella || null;
+  let huellaAutoHecha = false;
+  const aPantalla = m => { try { marco.contentWindow.postMessage(Object.assign({ portal:'huella' }, m), '*'); } catch (e) {} };
+  window.__huella = r => aPantalla(r);
+  window.addEventListener('message', ev => {
+    if (ev.source !== marco.contentWindow || !ev.data || ev.data.portal !== 'huella-pide') return;
+    const op = ev.data.op;
+    try {
+      if (op === 'estado') {
+        const disp = !!(NATIVO && NATIVO.disponible()), guard = !!(NATIVO && NATIVO.guardado());
+        aPantalla({ op:'estado', disponible: disp, guardado: guard, auto: disp && guard && !huellaAutoHecha });
+      } else if (!NATIVO) return;
+      else if (op === 'entrar') { huellaAutoHecha = true; NATIVO.entrar(); }
+      else if (op === 'activar') NATIVO.activar(String(ev.data.dni || ''));
+      else if (op === 'quitar') { NATIVO.quitar(); aPantalla({ op:'estado', disponible: NATIVO.disponible(), guardado: false, auto: false }); }
+    } catch (e) {}
+  });
+
   // Cambio Agente ⇄ Administrador dentro de la app (sin abrir el navegador)
   window.addEventListener('message', async ev => {
     if (ev.source !== marco.contentWindow || !ev.data || ev.data.portal !== 'modo') return;
