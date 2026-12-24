@@ -144,13 +144,15 @@
   // Instalación con un solo enlace: Android → descarga la app (bloquea capturas); iPhone → pantalla de inicio
   const APK = 'https://github.com/mahuaman-hash/academia/releases/download/app-android/AcademiaSantander.apk';
   const esAndroid = /android/i.test(navigator.userAgent);
-  const enApk = /; wv\)/.test(navigator.userAgent);   // ya dentro de la app de Android
+  const enApk = !!window.AcademiaHuella;   // solo nuestra app de Android trae este puente
+  const navInterno = /; wv\)|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent) && !enApk;   // navegador dentro de WhatsApp, Teams, etc.
+  const pideDescarga = /[?&#]descargar/i.test(location.href);
   const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const barra = document.getElementById('instalar');
   let aviso = null;
   const CLAVE_AVISO = esAndroid ? 'apk_cerrado' : 'instalar_cerrado';
-  const descartado = () => { try { return localStorage.getItem(CLAVE_AVISO) === '1'; } catch (e) { return false; } };
-  document.getElementById('btnCerrar').onclick = () => { barra.style.display = 'none'; try { localStorage.setItem(CLAVE_AVISO, '1'); } catch (e) {} };
+  const descartado = () => { if (pideDescarga) return false; try { const v = +localStorage.getItem(CLAVE_AVISO) || 0; return v > 1 && Date.now() - v < 3 * 864e5; } catch (e) { return false; } };
+  document.getElementById('btnCerrar').onclick = () => { barra.style.display = 'none'; try { localStorage.setItem(CLAVE_AVISO, String(Date.now())); } catch (e) {} };
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); aviso = e;
     if (esAndroid) return;   // en Android se ofrece la app descargable
@@ -161,8 +163,15 @@
     if (aviso) { aviso.prompt(); await aviso.userChoice; aviso = null; barra.style.display = 'none'; }
   };
   if (esAndroid && !enApk && !descartado()) {
-    document.getElementById('instalarTxt').innerHTML = '<b>Descarga la app</b>Más rápida y con el contenido protegido.';
+    document.getElementById('instalarTxt').innerHTML = navInterno
+      ? '<b>Descarga la app</b>Si no empieza la descarga, toca ⋮ y elige «Abrir en Chrome».'
+      : '<b>Descarga la app</b>Más rápida y con el contenido protegido.';
     document.getElementById('btnInstalar').textContent = 'Descargar';
+    barra.style.display = 'flex';
+  }
+  if (!esAndroid && !/iphone|ipad|ipod/i.test(navigator.userAgent) && pideDescarga) {
+    document.getElementById('instalarTxt').innerHTML = '<b>Descarga la app</b>Abre este enlace desde tu móvil Android para descargarla.';
+    document.getElementById('btnInstalar').style.display = 'none';
     barra.style.display = 'flex';
   }
   const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
