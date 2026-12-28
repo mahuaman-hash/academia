@@ -76,7 +76,9 @@
   // Acceso con huella o rostro (solo en la app de Android). La huella se comprueba en el móvil;
   // la app solo devuelve el DNI guardado, y el portal lo valida siempre contra la base de agentes.
   const NATIVO = window.AcademiaHuella || null;
-  let huellaAutoHecha = false;
+  let huellaAutoHecha = false, huellaAdmHecha = false, capturasAdmin = false;
+  const bloquearCapturas = () => { capturasAdmin = false; try { if (NATIVO && NATIVO.capturas) NATIVO.capturas(false); } catch (e) {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && capturasAdmin && modo === 'admin' && NATIVO && NATIVO.capturas) NATIVO.capturas(true); });
   const aPantalla = m => { try { marco.contentWindow.postMessage(Object.assign({ portal:'huella' }, m), '*'); } catch (e) {} };
   window.__huella = r => aPantalla(r);
   window.addEventListener('message', ev => {
@@ -86,9 +88,18 @@
       if (op === 'estado') {
         const disp = !!(NATIVO && NATIVO.disponible()), guard = !!(NATIVO && NATIVO.guardado());
         aPantalla({ op:'estado', disponible: disp, guardado: guard, auto: disp && guard && !huellaAutoHecha });
+      } else if (op === 'estadoAdmin') {   // huella del administrador (app 1.4 o posterior)
+        const disp = !!(NATIVO && NATIVO.activarAdmin && NATIVO.disponible()), guard = !!(disp && NATIVO.guardadoAdmin());
+        aPantalla({ op:'estadoAdmin', disponible: disp, guardado: guard, auto: guard && !huellaAdmHecha });
+      } else if (op === 'capturas') {      // el panel de administración permite capturas; el portal de agentes, nunca
+        capturasAdmin = !!ev.data.permitir && modo === 'admin';
+        if (NATIVO && NATIVO.capturas) NATIVO.capturas(capturasAdmin);
       } else if (!NATIVO) return;
       else if (op === 'entrar') { huellaAutoHecha = true; NATIVO.entrar(); }
       else if (op === 'activar') NATIVO.activar(String(ev.data.dni || ''));
+      else if (op === 'entrarAdmin' && NATIVO.entrarAdmin) { huellaAdmHecha = true; NATIVO.entrarAdmin(); }
+      else if (op === 'activarAdmin' && NATIVO.activarAdmin) NATIVO.activarAdmin(String(ev.data.clave || ''));
+      else if (op === 'quitarAdmin' && NATIVO.quitarAdmin) NATIVO.quitarAdmin();
       else if (op === 'quitar') { NATIVO.quitar(); aPantalla({ op:'estado', disponible: NATIVO.disponible(), guardado: false, auto: false }); }
     } catch (e) {}
   });
@@ -98,6 +109,7 @@
     if (ev.source !== marco.contentWindow || !ev.data || ev.data.portal !== 'modo') return;
     try { ev.source.postMessage({ portal:'recibido' }, '*'); } catch (e) {}   // la pantalla sabe que la app se encarga
     const admin = ev.data.modo === 'admin';
+    bloquearCapturas();   // al cambiar de pantalla, las capturas vuelven a quedar bloqueadas
     txtPortada.textContent = admin ? 'Abriendo el panel…' : 'Abriendo el portal…';
     portada.classList.remove('fuera');
     try {
