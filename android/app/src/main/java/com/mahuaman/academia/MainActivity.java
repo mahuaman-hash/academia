@@ -170,6 +170,34 @@ public class MainActivity extends Activity {
 
     private class Huella {
         @JavascriptInterface public boolean disponible() { return huellaDisponible(); }
+        /* Administrador principal: su clave se guarda cifrada en el móvil y se envía al servidor, que la comprueba como siempre */
+        @JavascriptInterface public boolean guardadoAdmin() { return prefs().contains("dato_admin"); }
+        @JavascriptInterface public void quitarAdmin() { prefs().edit().remove("dato_admin").apply(); }
+        @JavascriptInterface public void activarAdmin(final String claveAdm) {
+            runOnUiThread(() -> pedirHuella("Activar acceso de administrador con huella", (ok, error) -> {
+                if (!ok) { responder("activarAdmin", false, null, error); return; }
+                try { prefs().edit().putString("dato_admin", cifrar(claveAdm)).apply(); responder("activarAdmin", true, null, null); }
+                catch (Exception e) { responder("activarAdmin", false, null, "No se pudo activar en este móvil."); }
+            }));
+        }
+        @JavascriptInterface public void entrarAdmin() {
+            runOnUiThread(() -> {
+                final String dato = prefs().getString("dato_admin", null);
+                if (dato == null) { responder("entrarAdmin", false, null, "No hay huella de administrador activada en este móvil."); return; }
+                pedirHuella("Entrar al panel de administración", (ok, error) -> {
+                    if (!ok) { responder("entrarAdmin", false, null, error); return; }
+                    try { responder("entrarAdmin", true, descifrar(dato), null); }
+                    catch (Exception e) { prefs().edit().remove("dato_admin").apply(); responder("entrarAdmin", false, null, "Vuelve a entrar con tu clave y activa de nuevo la huella."); }
+                });
+            });
+        }
+        /* Capturas de pantalla: solo se permiten mientras el administrador tiene abierto su panel; en el portal de agentes siguen bloqueadas */
+        @JavascriptInterface public void capturas(final boolean permitir) {
+            runOnUiThread(() -> {
+                if (permitir) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                else getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+            });
+        }
         @JavascriptInterface public boolean guardado() { return prefs().contains("dato"); }
         @JavascriptInterface public void quitar() { prefs().edit().remove("dato").apply(); }
         @JavascriptInterface public void activar(final String dni) {
@@ -261,6 +289,13 @@ public class MainActivity extends Activity {
 
     private void abrirFuera(Uri u) {
         try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+        try { web.evaluateJavascript("window.__alVolver&&window.__alVolver()", null); } catch (Exception e) { }
     }
 
     @Override
